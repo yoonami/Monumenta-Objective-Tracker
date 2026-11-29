@@ -94,65 +94,66 @@
 	    }
 	]
     },
-    "r3": {
-	"dungeons": [
-	    {
-		"name": "Coven's Gambit",
-		"alias": "Blue",
-		"drop": "Sorceress's Stave"
-	    },
-	    {
-		"name": "Cradle of the Broken God",
-		"alias": "Brown",
-		"drop": "Broken God Gearframe"
-	    },
-	    {
-		"name": "Phyrrys, City of Fallen Stars",
-		"alias": "Indigo",
-		"drop": "Crumbled Etiroetem"
-	    },
-	    {
-		"name": "The Wanderer's Fortune",
-		"alias": "WF",
-		"drop": "Casino Token"
-	    },
-	    {
-		"name": "Silver Knight's Tomb",
-		"alias": "SKT",
-		"drop": "Silver Remnant"
-	    },
-	    {
-		"name": "Hexfall",
-		"alias": "",
-		"drop": "Fragrant Branch of Fen"
-	    }
-	 ],
-	"pois": [
-	    "forest": [
-	        "Vibrant Hollow",
-		"Chanterelle Village",
-		"Amanita Colony",
-		"Locum Vernantia",
-		"Bewitched Dominion",
-		"Coven Fortress",
-		"Shadowcast Bastille"
-	    ],
-	    "keep": [
-		"Silvic Quarry",
-		"Doomed Encampment",
-		"The Werehouse",
-		"Quelled Convent",
-		"Forsaken Manor",
-		"Submerged Citadel",
-		"Arx Spirensis"
-	    ],
-	    "star point": [
-		"Celestial Rampart",
-		"Chittering Gutters",
-		"Constellation Tower",
-		"The Nadir",
-		"Starbound Sanctuary",
-		"Temple of Skylords"
-	    ]
-    }
+	"r3": {
+		"dungeons": [
+			{
+			"name": "Coven's Gambit",
+			"alias": "Blue",
+			"drop": "Sorceress's Stave"
+			},
+			{
+			"name": "Cradle of the Broken God",
+			"alias": "Brown",
+			"drop": "Broken God Gearframe"
+			},
+			{
+			"name": "Phyrrys, City of Fallen Stars",
+			"alias": "Indigo",
+			"drop": "Crumbled Etiroetem"
+			},
+			{
+			"name": "The Wanderer's Fortune",
+			"alias": "WF",
+			"drop": "Casino Token"
+			},
+			{
+			"name": "Silver Knight's Tomb",
+			"alias": "SKT",
+			"drop": "Silver Remnant"
+			},
+			{
+			"name": "Hexfall",
+			"alias": "",
+			"drop": "Fragrant Branch of Fen"
+			}
+		],
+		"pois": {
+			"forest": [
+			"Vibrant Hollow",
+			"Chanterelle Village",
+			"Amanita Colony",
+			"Locum Vernantia",
+			"Bewitched Dominion",
+			"Coven Fortress",
+			"Shadowcast Bastille"
+			],
+			"keep": [
+			"Silvic Quarry",
+			"Doomed Encampment",
+			"The Werehouse",
+			"Quelled Convent",
+			"Forsaken Manor",
+			"Submerged Citadel",
+			"Arx Spirensis"
+			],
+			"star point": [
+			"Celestial Rampart",
+			"Chittering Gutters",
+			"Constellation Tower",
+			"The Nadir",
+			"Starbound Sanctuary",
+			"Temple of Skylords"
+			]
+		}
+	}
 }

@@ -1,100 +1,13 @@
-<!DOCTYPE HTML>
-<html>
-    <head>
-	<link rel="stylesheet" href="styles/styles.css">
-	<script src="./script.js"></script>
-	<title>Monumenta Objective Tracker</title>
-    </head>
-    <body>
-	<h1>Monumenta Objective Tracker</h1>
-	<!-- TODO: add dynamic search bar that finds objective based on 
-	    name,
-	    alias,
-	    items (epic crafting mats),
-	    delve infusion name
-	-->
-	<input type="text" placeholder="Enter name of objective or epic crafting mat/infusion">
-	<section id="filters">
-	    <div id="region-filter">
-		<input type="checkbox" id="r1" name="r1" value="r1" checked>
-		<label for="r1">Kings Valley</label><br>
-		<input type="checkbox" id="r2" name="r2" value="r2" checked>
-		<label for="r2">Celsian Isles</label><br>
-		<input type="checkbox" id="r3" name="r3" value="r3" checked>
-		<label for="r3">Architects Ring</label><br>
-	    </div>
-	    <div id="type-filter">
-		<input type="checkbox" id="dungeon" name="dungeon" value="dungeon" checked>
-		<label for="dungeon">Dungeon</label><br>
-		<input type="checkbox" id="poi" name="poi" value="poi" checked>
-		<label for="poi">Point of Interest</label><br>
-	    </div>
-	</section>
-	<section id="button-shortcuts">
-	    <!--TODO add confirm modal for deleting everything -->
-	    <button>Delete everything</button>
-	    <button>Add all R3 POIs</button>
-	    <button>Add all Wolfswood POIs</button>
-	    <button>Add all Pelias' Keep POIs</button>
-	    <button>Add all Star Point POIs</button>
-	    <button>Add all R3 Dungeons</button>
-	    <button>Add all R2 Dungeons</button>
-	    <button>Add all R1 Dungeons</button>
-	    <!-- TODO: save loadout as a txt/json (TBD) file after prompting user for file name -->
-	    <button>Save loadout</button>
-	    <button>Load loadout</button>
-	</section>
-	<section>
-	    <button>Mark as complete/incomplete</button>
-	</section>
-	<!--Leaving seconds out to avoid giving excessive anxiety-->
-	<h4>Time Left Until Weekly Reset:00D00H00M</h4>
-	<!-- TODO: 
-	    allow sorting by region, name, type 
-	    have items link to their respective monu wiki page (if they have one; wf...)
-	    rewards should have subtext with delve infusion stat associated it
-
-	    have some way to get assets for delve mats because pictures are nice
-	    and for the objective names, have a icon of the associated fragment
-
-	    color code rows:
-	    green - complete
-	    red - incomplete
-
-	    keyboard shortcut for changing completion status for selected row(s)
-	    - on hover, press F
-	-->
-	<table id="objectives-table">
-	    <tr>
-		<th>Region</th>
-		<th>Name</th>
-		<th>Type</th>
-		<th>Reset</th>
-		<!--a stonkco price tracker would be so nice -->
-		<th>Delve Mats</th>
-	    </tr>
-	    <tr>
-		<td>Kings Valley</td>
-		<td>Vernal Nightmare</td>
-		<td>Dungeon</td>
-		<td>Weekly</td>
-		<td>Season's Wrath <span class="infusion-text">Choler</span></td>
-	    </tr>
-	    <tr>
-		<td>Celsian Isles</td>
-		<td>The Fallen Forum</td>
-		<td>Dungeon</td>
-		<td>Weekly</td>
-		<td>Binah Leaf <a href="https://monumenta.wiki.gg/Delve_Infusions#Understanding" target="_blank" class="infusion-text" title="All non-Delve Infusions you are currently benefitting from gain (0.2 * level) levels.">Understanding</a></td>
-	    </tr>
-	    <tr>
-		<td>Architects Ring</td>
-		<td>Starbound Sanctuary</td>
-		<td>Point of Interest</td>
-		<td>Weekly</td>
-		<td>Dust of the Herald <a href="https://monumenta.wiki.gg/wiki/Delve_Infusions#Celestial" target="_blank" class="infusion-text" title="Deal (1.5% * level) additional damage to mobs that are at a higher elevation than you.">Celestial</a></td>
-	    </tr>
-	</table>
-    </body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>monumenta-objective-tracker---web-edition</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
-
