@@ -15,6 +15,10 @@
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light dark;
@@ -48,5 +52,9 @@
   #social .button-icon {
     filter: invert(1) brightness(2);
   }
+}
+
+body {
+  margin: 0;
 }
 

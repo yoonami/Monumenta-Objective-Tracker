@@ -1,5 +1,5 @@
 import objectives from './objectives.json'
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function SearchBar()
 {
@@ -8,11 +8,28 @@ export default function SearchBar()
 	    alias,
 	    items (epic crafting mats),
 	    delve infusion name
+        and excludes objectives that already exist in the list
 	--> */}
     const [query, setQuery] = useState([]);
+    const [filters, setFilters] = useState(
+        {
+            "r1": true,
+            "r2": true,
+            "r3": true,
+            "dungeons": true,
+            "pois": true
+        }
+    );
 
     const onInputChange = (e) => {
         setQuery(e.target.value);
+    }
+
+    const onFilterChange = (e) => {
+        setFilters({
+            ...filters,
+            [e.target.value]: e.target.checked
+        });
     }
 
     return (
@@ -22,50 +39,79 @@ export default function SearchBar()
                 type="text" 
                 placeholder="Enter name of objective or epic crafting mat/infusion"
                 onChange={onInputChange}
+
             />
-            <SearchOptions query={query}/>
+            <SearchOptions query={query} filters={filters}/>
             <section id="filters">
                 <div id="region-filter">
-                    <input type="checkbox" id="r1" name="r1" value="r1" defaultChecked={true}/>
+                    <input type="checkbox" id="r1" name="r1" value="r1" checked={filters.r1} onChange={onFilterChange}/>
                     <label htmlFor="r1">Kings Valley</label><br/>
-                    <input type="checkbox" id="r2" name="r2" value="r2" defaultChecked={true}/>
+                    <input type="checkbox" id="r2" name="r2" value="r2" checked={filters.r2} onChange={onFilterChange}/>
                     <label htmlFor="r2">Celsian Isles</label><br/>
-                    <input type="checkbox" id="r3" name="r3" value="r3" defaultChecked={true}/>
+                    <input type="checkbox" id="r3" name="r3" value="r3" checked={filters.r3} onChange={onFilterChange}/>
                     <label htmlFor="r3">Architects Ring</label><br/><br/>
                 </div>
                 <div id="type-filter">
-                    <input type="checkbox" id="dungeon" name="dungeon" value="dungeon" defaultChecked={true}/>
-                    <label htmlFor="dungeon">Dungeon</label><br/>
-                    <input type="checkbox" id="poi" name="poi" value="poi" defaultChecked={true}/>
-                    <label htmlFor="poi">Point of Interest</label><br/>
+                    <input type="checkbox" id="dungeons" name="dungeons" value="dungeons" checked={filters.dungeons} onChange={onFilterChange}/>
+                    <label htmlFor="dungeons">Dungeons</label><br/>
+                    <input type="checkbox" id="pois" name="pois" value="pois" checked={filters.pois} onChange={onFilterChange}/>
+                    <label htmlFor="pois">Points of Interest</label><br/>
                 </div>
 	        </section>
-            <section id="button-shortcuts">
-                {/* <!--TODO add confirm modal for deleting everything --> */}
-                <button className="warning">Delete everything</button>
-                <button>Add all R3 POIs</button>
-                <button>Add all Wolfswood POIs</button>
-                <button>Add all Pelias' Keep POIs</button>
-                <button>Add all Star Point POIs</button>
-                <button>Add all R3 Dungeons</button>
-                <button>Add all R2 Dungeons</button>
-                <button>Add all R1 Dungeons</button>
-                {/* <!-- TODO: save loadout as a txt/json (TBD) file after prompting user for file name --> */}
-                <button>Save loadout</button>
-                <button>Load loadout</button>
-            </section>
+            {/* <section id="button-shortcuts">
+                <fieldset>
+                    <legend>Add/Remove</legend>
+                    <button>R3 POIs</button>
+                    <button>Wolfswood POIs</button>
+                    <button>Pelias' Keep POIs</button>
+                    <button>Star Point POIs</button>
+                    <button>R3 Dungeons</button>
+                    <button>R2 Dungeons</button>
+                    <button>R1 Dungeons</button>
+                </fieldset>
+            </section> */}
         </>
     );
 }
 
-function SearchOptions({query}) 
+function SearchOptions({query, filters}) 
 {
     const [options, setOptions] = useState([]);
 
+    useEffect(() => {
+        // let listedObjectives = [];
+        // for( filter in Object.keys(filters))
+        // {
+        //     if(filters.filter && filter != "pois")
+        //         listedObjectives.concat(objectives[])
+        // }
+        let all = objectives.r1.dungeons.concat(objectives.r2.dungeons,
+            objectives.r3.dungeons, objectives.r3.pois.forest, objectives.r3.pois.keep, objectives.r3.pois['star point']);
+
+        setOptions(all)
+    }, []);
+
     return (
         <div id="search-options">
-            hi there
-            <p>{query}</p>
+            {options.map((value) => {
+                let parsedStr = (value.name ? value.name : value).toLowerCase();
+                if(parsedStr.includes(String(query).toLowerCase()))
+                    return (<SearchOption key={value.name? value.name : value} name={value.name ? value.name : value}/>)
+            })}
         </div>
+    );
+}
+
+function SearchOption({name}) {
+    const addObjectiveToList = (e) => {
+        console.log(name);
+    }
+
+    return (
+        <p
+            onClick={addObjectiveToList}
+        >
+            {name}
+        </p>
     );
 }

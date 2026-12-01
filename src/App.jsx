@@ -1,18 +1,18 @@
-import SearchBar from './SearchBar'
+import Navbar from './Navbar'
 import Clock from './Clock'
+import SearchBar from './SearchBar'
 import ObjectiveTable from './ObjectiveTable'
 import { useState } from 'react'
 
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-      <h1>Monumenta Objective Tracker</h1>
-      <SearchBar />
+      <Navbar/>
       <Clock/>
+      <SearchBar />
       <ObjectiveTable/>
     </>
   )

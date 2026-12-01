@@ -41,7 +41,7 @@ export default function Clock()
         const minutes = (differenceInMinutes(nextReset, time) % 60) + (differenceInSeconds % 60 == 0 ? 0 : 1);
 
         return (
-            <>{ days } D : { hours } H : { minutes } M</>
+            <div>{ days } D : { hours } H : { minutes } M</div>
         );
 
     }
