@@ -78,18 +78,25 @@ function SearchOptions({query, filters})
 {
     const [options, setOptions] = useState([]);
 
+    // Filter, then search
+    // Filter updates when filters property changes
     useEffect(() => {
-        // let listedObjectives = [];
-        // for( filter in Object.keys(filters))
-        // {
-        //     if(filters.filter && filter != "pois")
-        //         listedObjectives.concat(objectives[])
-        // }
-        let all = objectives.r1.dungeons.concat(objectives.r2.dungeons,
-            objectives.r3.dungeons, objectives.r3.pois.forest, objectives.r3.pois.keep, objectives.r3.pois['star point']);
-
-        setOptions(all)
-    }, []);
+        let listedObjectives = [];
+        if(filters.dungeons) {
+            const regions = ["r1","r2","r3"];
+            for(const region of regions) {
+                if(filters[region]) {
+                    listedObjectives = listedObjectives.concat(objectives[region].dungeons);
+                }
+            }
+        }
+        if(filters.pois && filters.r3) {
+            for(const poiRegion of Object.keys(objectives.r3.pois)) {
+                listedObjectives = listedObjectives.concat(objectives.r3.pois[poiRegion]);
+            }
+        }
+        setOptions(listedObjectives);
+    }, [filters]);
 
     return (
         <div id="search-options">
