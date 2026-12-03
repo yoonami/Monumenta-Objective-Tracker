@@ -13,10 +13,10 @@ export default function SearchBar()
     const [query, setQuery] = useState([]);
     const [filters, setFilters] = useState(
         {
-            "r1": true,
-            "r2": true,
-            "r3": true,
-            "pois": true
+            0: true,
+            1: true,
+            2: true,
+            3: true
         }
     );
 
@@ -42,13 +42,13 @@ export default function SearchBar()
             />
             <SearchOptions query={query} filters={filters}/>
             <section id="filters">
-                <input type="checkbox" id="r1" name="r1" value="r1" checked={filters.r1} onChange={onFilterChange}/>
+                <input type="checkbox" id="r1" name="r1" value=0 checked={filters.r1} onChange={onFilterChange}/>
                 <label htmlFor="r1">R1 Dungeons</label><br/>
-                <input type="checkbox" id="r2" name="r2" value="r2" checked={filters.r2} onChange={onFilterChange}/>
+                <input type="checkbox" id="r2" name="r2" value=1 checked={filters.r2} onChange={onFilterChange}/>
                 <label htmlFor="r2">R2 Dungeons</label><br/>
-                <input type="checkbox" id="r3" name="r3" value="r3" checked={filters.r3} onChange={onFilterChange}/>
+                <input type="checkbox" id="r3" name="r3" value=2 checked={filters.r3} onChange={onFilterChange}/>
                 <label htmlFor="r3">R3 Dungeons</label><br/><br/>
-                <input type="checkbox" id="pois" name="pois" value="pois" checked={filters.pois} onChange={onFilterChange}/>
+                <input type="checkbox" id="pois" name="pois" value=3 checked={filters.pois} onChange={onFilterChange}/>
                 <label htmlFor="pois">R3 PoIs</label><br/>
 	        </section>
             {/* <section id="button-shortcuts">
@@ -76,10 +76,9 @@ function SearchOptions({query, filters})
     useEffect(() => {
         let listedObjectives = [];
         if(filters.dungeons) {
-            const regions = ["r1","r2","r3"];
-            for(const region of regions) {
-                if(filters[region]) {
-                    listedObjectives = listedObjectives.concat(objectives[region].dungeons);
+            for(obj in data.objectives) {
+                if(filters[obj.type]) {
+                    listedObjectives = listedObjectives.push(obj);
                 }
             }
         }

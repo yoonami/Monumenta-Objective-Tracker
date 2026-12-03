@@ -188,79 +188,79 @@
 		},
 		{
 			"name": "Silvic Quarry",
-			"type": 4,
+			"type": 3,
 			"alias": null,
 			"drop": "Iridium Catalyst"
 		},
 		{
 			"name": "Doomed Encampment",
-			"type": 4,
+			"type": 3,
 			"alias": null,
 			"drop": "Iridium Catalyst"
 		},
 		{
 			"name": "The Werehouse",
-			"type": 4,
+			"type": 3,
 			"alias": null,
 			"drop": "Iridium Catalyst"
 		},
 		{
 			"name": "Quelled Convent",
-			"type": 4,
+			"type": 3,
 			"alias": null,
 			"drop": "Iridium Catalyst"
 		},
 		{
 			"name": "Forsaken Manor",
-			"type": 4,
+			"type": 3,
 			"alias": null,
 			"drop": "Iridium Catalyst"
 		},
 		{
 			"name": "Submerged Citadel",
-			"type": 4,
+			"type": 3,
 			"alias": null,
 			"drop": "Iridium Catalyst"
 		},
 		{
 			"name": "Arx Spirensis",
-			"type": 4,
+			"type": 3,
 			"alias": null,
 			"drop": "Iridium Catalyst"
 		},
 		{
 			"name": "Celestial Rampart",
-			"type": 5,
+			"type": 3,
 			"alias": null,
 			"drop": "Dust of the Herald"
 		},
 		{
 			"name": "Chittering Gutters",
-			"type": 5,
+			"type": 3,
 			"alias": null,
 			"drop": "Dust of the Herald"
 		},
 		{
 			"name": "Constellation Tower",
-			"type": 5,
+			"type": 3,
 			"alias": null,
 			"drop": "Dust of the Herald"
 		},
 		{
 			"name": "The Nadir",
-			"type": 5,
+			"type": 3,
 			"alias": null,
 			"drop": "Dust of the Herald"
 		},
 		{
 			"name": "Starbound Sanctuary",
-			"type": 5,
+			"type": 3,
 			"alias": null,
 			"drop": "Dust of the Herald"
 		},
 		{
 			"name": "Temple of Skylords",
-			"type": 5,
+			"type": 3,
 			"alias": null,
 			"drop": "Dust of the Herald"
 		}
