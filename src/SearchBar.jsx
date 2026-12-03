@@ -1,4 +1,4 @@
-import objectives from './objectives.json'
+import data from './data.json'
 import { useEffect, useState } from "react";
 
 export default function SearchBar()
@@ -16,7 +16,6 @@ export default function SearchBar()
             "r1": true,
             "r2": true,
             "r3": true,
-            "dungeons": true,
             "pois": true
         }
     );
@@ -43,20 +42,14 @@ export default function SearchBar()
             />
             <SearchOptions query={query} filters={filters}/>
             <section id="filters">
-                <div id="region-filter">
-                    <input type="checkbox" id="r1" name="r1" value="r1" checked={filters.r1} onChange={onFilterChange}/>
-                    <label htmlFor="r1">Kings Valley</label><br/>
-                    <input type="checkbox" id="r2" name="r2" value="r2" checked={filters.r2} onChange={onFilterChange}/>
-                    <label htmlFor="r2">Celsian Isles</label><br/>
-                    <input type="checkbox" id="r3" name="r3" value="r3" checked={filters.r3} onChange={onFilterChange}/>
-                    <label htmlFor="r3">Architects Ring</label><br/><br/>
-                </div>
-                <div id="type-filter">
-                    <input type="checkbox" id="dungeons" name="dungeons" value="dungeons" checked={filters.dungeons} onChange={onFilterChange}/>
-                    <label htmlFor="dungeons">Dungeons</label><br/>
-                    <input type="checkbox" id="pois" name="pois" value="pois" checked={filters.pois} onChange={onFilterChange}/>
-                    <label htmlFor="pois">Points of Interest</label><br/>
-                </div>
+                <input type="checkbox" id="r1" name="r1" value="r1" checked={filters.r1} onChange={onFilterChange}/>
+                <label htmlFor="r1">R1 Dungeons</label><br/>
+                <input type="checkbox" id="r2" name="r2" value="r2" checked={filters.r2} onChange={onFilterChange}/>
+                <label htmlFor="r2">R2 Dungeons</label><br/>
+                <input type="checkbox" id="r3" name="r3" value="r3" checked={filters.r3} onChange={onFilterChange}/>
+                <label htmlFor="r3">R3 Dungeons</label><br/><br/>
+                <input type="checkbox" id="pois" name="pois" value="pois" checked={filters.pois} onChange={onFilterChange}/>
+                <label htmlFor="pois">R3 PoIs</label><br/>
 	        </section>
             {/* <section id="button-shortcuts">
                 <fieldset>
@@ -90,14 +83,16 @@ function SearchOptions({query, filters})
                 }
             }
         }
-        if(filters.pois && filters.r3) {
-            for(const poiRegion of Object.keys(objectives.r3.pois)) {
-                listedObjectives = listedObjectives.concat(objectives.r3.pois[poiRegion]);
-            }
-        }
+        // if(filters.pois && filters.r3) {
+        //     for(const poiRegion of Object.keys(objectives.pois)) {
+        //         listedObjectives = listedObjectives.concat(objectives.r3.pois[poiRegion]);
+        //     }
+        // }
         setOptions(listedObjectives);
     }, [filters]);
 
+
+    // put this in div
     return (
         <div id="search-options">
             {options.map((value) => {

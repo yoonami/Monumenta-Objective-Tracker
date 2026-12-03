@@ -1,0 +1,299 @@
+{
+	"objectives": [
+		{
+			"name": "Alchemy Labs",
+			"type": 0,
+			"alias": null,
+			"drop": "Unstable Samples"
+		},
+		{
+			"name": "Halls of Wind and Blood",
+			"type": 0,
+			"alias": "White",
+			"drop": "Soul Essence"
+		},
+		{
+			"name": "Fallen Menagerie",
+			"type": 0,
+			"alias": "White",
+			"drop": "Beastly Brood"
+		},
+		{
+			"name": "Fallen Menagerie",
+			"type": 0,
+			"alias": "White",
+			"drop": "Beastly Brood"
+		},
+		{
+			"name": "Plagueroot Temple",
+			"type": 0,
+			"alias": "Magenta",
+			"drop": "Plagueroot Sap"
+		},
+		{
+			"name": "Arcane Rivalry",
+			"type": 0,
+			"alias": "Light Blue",
+			"drop": "Arcane Crystal"
+		},
+		{
+			"name": "Vernal Nightmare",
+			"type": 0,
+			"alias": "Yellow",
+			"drop": "Season's Wrath"
+		},
+		{
+			"name": "The Black Willows",
+			"type": 0,
+			"alias": null,
+			"drop": "Echoes of the Veil"
+		},
+		{
+			"name": "Malevolent Reverie",
+			"type": 0,
+			"alias": null,
+			"drop": "Nightmare Fuel"
+		},
+		{
+			"name": "Salazar's Folly",
+			"type": 1,
+			"alias": "Lime",
+			"drop": "Refound Knowledge"
+		},
+		{
+			"name": "Harmonic Arboretum",
+			"type": 1,
+			"alias": "Pink",
+			"drop": "Roots of Balance"
+		},
+		{
+			"name": "Valley of Forgotten Pharaohs",
+			"type": 1,
+			"alias": "Gray",
+			"drop": "Forgotten Ashes"	   
+		},
+		{
+			"name": "Palace of Mirrors",
+			"type": 1,
+			"alias": "Light Gray",
+			"drop": "Aurora Shard"
+		},
+		{
+			"name": "Scourge of Lunacy",
+			"type": 1,
+			"alias": "Cyan",
+			"drop": "Feverish Flesh"
+		},
+		{
+			"name": "The Grasp of Avarice",
+			"type": 1,
+			"alias": "Purple",
+			"drop": "Despondent Doubloon"
+		},
+		{
+			"name": "Echoes of Oblivion",
+			"type": 1,
+			"alias": "Teal",
+			"drop": "Weathered Rune"
+		},
+		{
+			"name": "City of Shifting Waters",
+			"type": 1,
+			"alias": "SW",
+			"drop": "Primordial Clay"
+		},
+		{
+			"name": "The Fallen Forum",
+			"type": 1,
+			"alias": "FF",
+			"drop": "Binah Leaf"
+		},
+		{
+			"name": "Coven's Gambit",
+			"type": 2,
+			"alias": "Blue",
+			"drop": "Sorceress's Stave"
+		},
+		{
+			"name": "Cradle of the Broken God",
+			"type": 2,
+			"alias": "Brown",
+			"drop": "Broken God Gearframe"
+		},
+		{
+			"name": "Phyrrys, City of Fallen Stars",
+			"type": 2,
+			"alias": "Indigo",
+			"drop": "Crumbled Etiroetem"
+		},
+		{
+			"name": "The Wanderer's Fortune",
+			"type": 2,
+			"alias": "WF",
+			"drop": "Casino Token"
+		},
+		{
+			"name": "Silver Knight's Tomb",
+			"type": 2,
+			"alias": "SKT",
+			"drop": "Silver Remnant"
+		},
+		{
+			"name": "Hexfall",
+			"type": 2,
+			"alias": null,
+			"drop": "Fragrant Branch of Fen"
+		},
+		{
+			"name": "Vibrant Hollow",
+			"type": 3,
+			"alias": null,
+			"drop": "Fenian Flower"
+		},
+		{
+			"name": "Chanterelle Village",
+			"type": 3,
+			"alias": null,
+			"drop": "Fenian Flower"
+		},
+		{
+			"name": "Amanita Colony",
+			"type": 3,
+			"alias": null,
+			"drop": "Fenian Flower"
+		},
+		{
+			"name": "Locum Vernantia",
+			"type": 3,
+			"alias": null,
+			"drop": "Fenian Flower"
+		},
+		{
+			"name": "Bewitched Dominion",
+			"type": 3,
+			"alias": null,
+			"drop": "Fenian Flower"
+		},
+		{
+			"name": "Coven Fortress",
+			"type": 3,
+			"alias": null,
+			"drop": "Fenian Flower"
+		},
+		{
+			"name": "Shadowcast Bastille",
+			"type": 3,
+			"alias": null,
+			"drop": "Fenian Flower"
+		},
+		{
+			"name": "Silvic Quarry",
+			"type": 4,
+			"alias": null,
+			"drop": "Iridium Catalyst"
+		},
+		{
+			"name": "Doomed Encampment",
+			"type": 4,
+			"alias": null,
+			"drop": "Iridium Catalyst"
+		},
+		{
+			"name": "The Werehouse",
+			"type": 4,
+			"alias": null,
+			"drop": "Iridium Catalyst"
+		},
+		{
+			"name": "Quelled Convent",
+			"type": 4,
+			"alias": null,
+			"drop": "Iridium Catalyst"
+		},
+		{
+			"name": "Forsaken Manor",
+			"type": 4,
+			"alias": null,
+			"drop": "Iridium Catalyst"
+		},
+		{
+			"name": "Submerged Citadel",
+			"type": 4,
+			"alias": null,
+			"drop": "Iridium Catalyst"
+		},
+		{
+			"name": "Arx Spirensis",
+			"type": 4,
+			"alias": null,
+			"drop": "Iridium Catalyst"
+		},
+		{
+			"name": "Celestial Rampart",
+			"type": 5,
+			"alias": null,
+			"drop": "Dust of the Herald"
+		},
+		{
+			"name": "Chittering Gutters",
+			"type": 5,
+			"alias": null,
+			"drop": "Dust of the Herald"
+		},
+		{
+			"name": "Constellation Tower",
+			"type": 5,
+			"alias": null,
+			"drop": "Dust of the Herald"
+		},
+		{
+			"name": "The Nadir",
+			"type": 5,
+			"alias": null,
+			"drop": "Dust of the Herald"
+		},
+		{
+			"name": "Starbound Sanctuary",
+			"type": 5,
+			"alias": null,
+			"drop": "Dust of the Herald"
+		},
+		{
+			"name": "Temple of Skylords",
+			"type": 5,
+			"alias": null,
+			"drop": "Dust of the Herald"
+		}
+	],
+	"delveInfusions" : {
+		"Unstable Samples": "Catalyze",
+		"Soul Essence": "Pennate",
+		"Beastly Brood": "Carapace",
+		"Plagueroot Sap": "Aura",
+		"Arcane Crystal": "Expedite",
+		"Season's Wrath": "Choler",
+		"Echoes of the Veil": "Unyielding",
+		"Nightmare Fuel": "Usurper",
+		"Persistent Parchment": "Vengeful",
+		"Refound Knowledge": "Empowered",
+		"Roots of Balance": "Nutriment",
+		"Forgotten Ashes": "Execution",
+		"Aurora Shard": "Reflection",
+		"Feverish Flesh": "Mitosis",
+		"Despondent Doubloon": "Ardor",
+		"Weathered Rune": "Epoch",
+		"Primordial Clay": "Natant",
+		"Binah Leaf": "Understanding",
+		"Fenian Flower": "Quench",
+		"Iridium Catalyst": "Grace",
+		"Dust of the Herald": "Celestial",
+		"Sorceress' Stave": "Soothing",
+		"Broken God Gearframe": "Fueled",
+		"Crumbled Etiroetem": "Orbital",
+		"Casino Token": "Jackpot",
+		"Silver Remnant": "Refresh",
+		"Fragrant Branch of Fen": "Fervor",
+		"Corrupted Circuit": "Galvanic",
+		"Shattered Mask": "Decapitation"
+	}
+}

@@ -20,34 +20,31 @@ export default function ObjectiveTable()
         <table id="objectives-table">
 			<thead>
 				<tr>
-					<th>Region</th>
-					<th>Name</th>
 					<th>Type</th>
-					<th>Reset</th>
+					<th>Name</th>
 					<th>Delve Mats</th>
+					<th>Status</th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
-					<td>Kings Valley</td>
+					<td>R1 Dungeon</td>
 					<td>Vernal Nightmare</td>
-					<td>Dungeon</td>
-					<td>Weekly</td>
 					<td>Season's Wrath <span className="infusion-text">Choler</span></td>
+					<td>Expired</td>
+					<td><button>complete(toggleable)</button><button>delete</button></td>
 				</tr>
 				<tr>
-					<td>Celsian Isles</td>
+					<td>R2 Dungeon</td>
 					<td>The Fallen Forum</td>
-					<td>Dungeon</td>
-					<td>Weekly</td>
 					<td>Binah Leaf <a href="https://monumenta.wiki.gg/Delve_Infusions#Understanding" target="_blank" className="infusion-text" title="All non-Delve Infusions you are currently benefitting from gain (0.2 * level) levels.">Understanding</a></td>
+					<td>Open</td>
 				</tr>
 				<tr>
-					<td>Architects Ring</td>
+					<td>R3 PoI</td>
 					<td>Starbound Sanctuary</td>
-					<td>Point of Interest</td>
-					<td>Weekly</td>
 					<td>Dust of the Herald <a href="https://monumenta.wiki.gg/wiki/Delve_Infusions#Celestial" target="_blank" className="infusion-text" title="Deal (1.5% * level) additional damage to mobs that are at a higher elevation than you.">Celestial</a></td>
+					<td>Complete</td>
 				</tr>
 			</tbody>
 	</table>
