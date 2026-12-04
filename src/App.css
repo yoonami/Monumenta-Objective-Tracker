@@ -47,7 +47,7 @@ body {
 
 #search-options {
   width: 400px;
-  max-height: 500px;
+  max-height: 250px;
   overflow-y: scroll;
   border: solid 1px black;
 }

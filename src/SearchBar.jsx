@@ -5,18 +5,16 @@ export default function SearchBar()
 {
     {/* TODO: add dynamic search bar that finds objective based on 
 	    name,
-	    alias,
-	    items (epic crafting mats),
-	    delve infusion name
+	    alias
         and excludes objectives that already exist in the list
 	--> */}
-    const [query, setQuery] = useState([]);
+    const [query, setQuery] = useState("");
     const [filters, setFilters] = useState(
         {
-            0: true,
-            1: true,
-            2: true,
-            3: true
+            [data.objectiveType.R1DUNGEON]: true,
+            [data.objectiveType.R2DUNGEON]: true,
+            [data.objectiveType.R3DUNGEON]: true,
+            [data.objectiveType.R3POI]: true
         }
     );
 
@@ -36,19 +34,19 @@ export default function SearchBar()
             <input 
                 id="objective-search-bar" 
                 type="text" 
-                placeholder="Enter name of objective or epic crafting mat/infusion"
+                placeholder="Objective name"
                 onChange={onInputChange}
 
             />
             <SearchOptions query={query} filters={filters}/>
             <section id="filters">
-                <input type="checkbox" id="r1" name="r1" value=0 checked={filters.r1} onChange={onFilterChange}/>
+                <input type="checkbox" id="r1" name="r1" value={data.objectiveType.R1DUNGEON} checked={filters[data.objectiveType.R1DUNGEON]} onChange={onFilterChange}/>
                 <label htmlFor="r1">R1 Dungeons</label><br/>
-                <input type="checkbox" id="r2" name="r2" value=1 checked={filters.r2} onChange={onFilterChange}/>
+                <input type="checkbox" id="r2" name="r2" value={data.objectiveType.R2DUNGEON} checked={filters[data.objectiveType.R2DUNGEON]} onChange={onFilterChange}/>
                 <label htmlFor="r2">R2 Dungeons</label><br/>
-                <input type="checkbox" id="r3" name="r3" value=2 checked={filters.r3} onChange={onFilterChange}/>
+                <input type="checkbox" id="r3" name="r3" value={data.objectiveType.R3DUNGEON} checked={filters[data.objectiveType.R3DUNGEON]} onChange={onFilterChange}/>
                 <label htmlFor="r3">R3 Dungeons</label><br/><br/>
-                <input type="checkbox" id="pois" name="pois" value=3 checked={filters.pois} onChange={onFilterChange}/>
+                <input type="checkbox" id="pois" name="pois" value={data.objectiveType.R3POI} checked={filters[data.objectiveType.R3POI]} onChange={onFilterChange}/>
                 <label htmlFor="pois">R3 PoIs</label><br/>
 	        </section>
             {/* <section id="button-shortcuts">
@@ -71,39 +69,26 @@ function SearchOptions({query, filters})
 {
     const [options, setOptions] = useState([]);
 
-    // Filter, then search
-    // Filter updates when filters property changes
+    // Filter out objectives that are not selected
     useEffect(() => {
-        let listedObjectives = [];
-        if(filters.dungeons) {
-            for(obj in data.objectives) {
-                if(filters[obj.type]) {
-                    listedObjectives = listedObjectives.push(obj);
-                }
-            }
-        }
-        // if(filters.pois && filters.r3) {
-        //     for(const poiRegion of Object.keys(objectives.pois)) {
-        //         listedObjectives = listedObjectives.concat(objectives.r3.pois[poiRegion]);
-        //     }
-        // }
-        setOptions(listedObjectives);
+        setOptions(data.objectives.filter((obj) => filters[obj.type]));
     }, [filters]);
 
-
-    // put this in div
     return (
         <div id="search-options">
-            {options.map((value) => {
-                let parsedStr = (value.name ? value.name : value).toLowerCase();
-                if(parsedStr.includes(String(query).toLowerCase()))
-                    return (<SearchOption key={value.name? value.name : value} name={value.name ? value.name : value}/>)
-            })}
+            {
+                options.filter((obj) => {
+                    const pName = obj.name.toLowerCase();
+                    const pQuery = query.toLowerCase();
+                    const aliasMatch = obj.alias ? (obj.alias.toLowerCase()).includes(pQuery) : false;
+                    return pName.includes(pQuery) || aliasMatch;
+                }).map((obj, index) => (<SearchOption key={index} name={obj.name} alias={obj.alias ? obj.alias : ""} />))
+            }
         </div>
     );
 }
 
-function SearchOption({name}) {
+function SearchOption({name, alias}) {
     const addObjectiveToList = (e) => {
         console.log(name);
     }
@@ -113,6 +98,7 @@ function SearchOption({name}) {
             onClick={addObjectiveToList}
         >
             {name}
+            <span className="infusion-text">{alias}</span>
         </p>
     );
 }

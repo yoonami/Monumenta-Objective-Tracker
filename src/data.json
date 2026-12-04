@@ -1,4 +1,10 @@
 {
+	"objectiveType": {
+		"R1DUNGEON": 0,
+		"R2DUNGEON": 1,
+		"R3DUNGEON": 2,
+		"R3POI": 3
+	},
 	"objectives": [
 		{
 			"name": "Alchemy Labs",
@@ -15,13 +21,7 @@
 		{
 			"name": "Fallen Menagerie",
 			"type": 0,
-			"alias": "White",
-			"drop": "Beastly Brood"
-		},
-		{
-			"name": "Fallen Menagerie",
-			"type": 0,
-			"alias": "White",
+			"alias": "Orange",
 			"drop": "Beastly Brood"
 		},
 		{
@@ -112,7 +112,7 @@
 			"name": "Coven's Gambit",
 			"type": 2,
 			"alias": "Blue",
-			"drop": "Sorceress's Stave"
+			"drop": "Sorceress' Stave"
 		},
 		{
 			"name": "Cradle of the Broken God",
