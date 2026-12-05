@@ -1,7 +1,8 @@
 import data from './data.json'
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext, createContext } from "react";
 
-export default function SearchBar()
+const SearchContext = createContext();
+export default function SearchBar({addObjective})
 {
     {/* TODO: add dynamic search bar that finds objective based on 
 	    name,
@@ -38,7 +39,10 @@ export default function SearchBar()
                 onChange={onInputChange}
 
             />
-            <SearchOptions query={query} filters={filters}/>
+            <SearchContext.Provider value={addObjective}>
+                <SearchOptions query={query} filters={filters}/>
+            </SearchContext.Provider>
+            
             <section id="filters">
                 <input type="checkbox" id="r1" name="r1" value={data.objectiveType.R1DUNGEON} checked={filters[data.objectiveType.R1DUNGEON]} onChange={onFilterChange}/>
                 <label htmlFor="r1">R1 Dungeons</label><br/>
@@ -89,16 +93,19 @@ function SearchOptions({query, filters})
 }
 
 function SearchOption({name, alias}) {
-    const addObjectiveToList = (e) => {
-        console.log(name);
+    const addObjective = useContext(SearchContext);
+
+    const addSearchOptionToTable = () => {
+        const objToAdd = data.objectives.find((obj) => obj.name === name);
+        addObjective(objToAdd);
     }
 
     return (
         <p
-            onClick={addObjectiveToList}
+            onClick={addSearchOptionToTable}
         >
             {name}
-            <span className="infusion-text">{alias}</span>
+            <span className="subtext">{alias}</span>
         </p>
     );
 }

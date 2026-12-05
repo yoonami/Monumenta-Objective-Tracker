@@ -1,4 +1,7 @@
-export default function ObjectiveTable()
+import data from './data.json';
+import { useState } from 'react';
+
+export default function ObjectiveTable({objectives})
 {
     {/* <!-- TODO: 
 	    allow sorting by region, name, type 
@@ -12,6 +15,9 @@ export default function ObjectiveTable()
 	    green - complete
 	    red - incomplete
 
+		icon:
+		star - new instance can be opened/weekly reward reset
+
 	    keyboard shortcut for changing completion status for selected row(s)
 	    - on hover, press F
 	--> */}
@@ -20,34 +26,46 @@ export default function ObjectiveTable()
         <table id="objectives-table">
 			<thead>
 				<tr>
-					<th>Type</th>
+					<th className="objectives-type-column">Type</th>
 					<th>Name</th>
 					<th>Delve Mats</th>
-					<th>Status</th>
+					<th className="objectives-status-column">Status</th>
 				</tr>
 			</thead>
 			<tbody>
-				<tr>
-					<td>R1 Dungeon</td>
-					<td>Vernal Nightmare</td>
-					<td>Season's Wrath <span className="infusion-text">Choler</span></td>
-					<td>Expired</td>
-					<td><button>complete(toggleable)</button><button>delete</button></td>
-				</tr>
-				<tr>
-					<td>R2 Dungeon</td>
-					<td>The Fallen Forum</td>
-					<td>Binah Leaf <a href="https://monumenta.wiki.gg/Delve_Infusions#Understanding" target="_blank" className="infusion-text" title="All non-Delve Infusions you are currently benefitting from gain (0.2 * level) levels.">Understanding</a></td>
-					<td>Open</td>
-				</tr>
-				<tr>
-					<td>R3 PoI</td>
-					<td>Starbound Sanctuary</td>
-					<td>Dust of the Herald <a href="https://monumenta.wiki.gg/wiki/Delve_Infusions#Celestial" target="_blank" className="infusion-text" title="Deal (1.5% * level) additional damage to mobs that are at a higher elevation than you.">Celestial</a></td>
-					<td>Complete</td>
-				</tr>
+				{objectives.map((obj, index) => <ObjectiveItem key={index} obj={obj}/>)}
 			</tbody>
 	</table>
 
     );
+}
+
+function ObjectiveItem({obj}) {
+	const [status, setStatus] = useState(false)
+
+	const typeDict = {
+		0: "R1 Dungeon", 
+		1: "R2 Dungeon",
+		2: "R3 Dungeon",
+		3: "R3 PoI"
+	}
+	const delveInfusion = data.delveInfusions[obj.drop];
+
+	const toggleComplete = () => {
+		setStatus(!status);
+	}
+
+	return (
+		<tr>
+			<td>{typeDict[obj.type]}</td>
+			<td>{obj.name}</td>
+			<td>{obj.drop}<span className="subtext infusion-text" title={data.infusionDescription[delveInfusion]}>{delveInfusion}</span></td>
+			<td 
+				onClick={toggleComplete}
+				className={`${status ? "complete" : "incomplete"}`}
+			>
+				{status ? "Complete" : "Incomplete"}
+			</td>
+		</tr>
+	);
 }

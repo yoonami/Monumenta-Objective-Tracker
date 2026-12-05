@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { differenceInDays, differenceInHours, differenceInMinutes, differenceInSeconds } from "date-fns";
 
 export default function Clock()
@@ -41,7 +41,7 @@ export default function Clock()
         const minutes = (differenceInMinutes(nextReset, time) % 60) + (differenceInSeconds % 60 == 0 ? 0 : 1);
 
         return (
-            <div>{ days } D : { hours } H : { minutes } M</div>
+            <>{ days } D : { hours } H : { minutes } M</>
         );
 
     }
@@ -49,10 +49,6 @@ export default function Clock()
     // If the week has reset, be sure to update nextReset
 
     return (
-        <>
-            <p>Current Time: {time.toString()}</p>
-            <p>Next Reset: {nextReset.toString()}</p>
-            {formatTime()}
-        </>
+        <p>Next Reset in: {formatTime()}</p>
     );
 }

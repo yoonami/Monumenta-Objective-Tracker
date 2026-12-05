@@ -11,20 +11,27 @@ body {
   background-color: pink;
 }
 
+#main-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 #filters {
   display:flex;
 }
 
-.infusion-text {
+.subtext {
+  padding-left: 8px;
   text-decoration: none;
   font-size: small;
   color: #999999;
 }
 
 .infusion-text:hover {
+  cursor: pointer;
   color: #777777;
 }
-
 
 #objective-search-bar {
   width: 400px;
@@ -59,4 +66,30 @@ body {
 #search-options p:hover {
   cursor: pointer;
   background-color: #ccc;
+}
+
+
+#objectives-table {
+  background-color: azure;
+  width: 1000px;
+}
+
+#objectives-table thead {
+  text-align: left;
+}
+
+.objectives-type-column {
+  width: 8em;
+}
+
+.objectives-status-column {
+  width: 8em;
+}
+
+.incomplete {
+  background-color: lightsalmon;
+}
+
+.complete {
+  background-color: lightgreen;
 }
