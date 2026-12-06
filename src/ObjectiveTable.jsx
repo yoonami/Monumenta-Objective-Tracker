@@ -1,5 +1,7 @@
 import data from './data.json';
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faTrash, faCompass } from "@fortawesome/free-solid-svg-icons";
 
 export default function ObjectiveTable({objectives})
 {
@@ -23,24 +25,25 @@ export default function ObjectiveTable({objectives})
 	--> */}
 
     return (
-        <table id="objectives-table">
-			<thead>
-				<tr>
-					<th className="objectives-type-column">Type</th>
-					<th>Name</th>
-					<th>Delve Mats</th>
-					<th className="objectives-status-column">Status</th>
-				</tr>
-			</thead>
-			<tbody>
-				{objectives.map((obj, index) => <ObjectiveItem key={index} obj={obj}/>)}
-			</tbody>
-	</table>
-
+		<div id="table-container">
+			<table id="objectives-table">
+				<thead>
+					<tr>
+						<th className="objectives-type-column">Type</th>
+						<th>Name</th>
+						<th>Delve Mats</th>
+						<th className="objectives-status-column">Status</th>
+					</tr>
+				</thead>
+				<tbody>
+					{objectives.map((obj, index) => <ObjectiveItem key={index} index={index} obj={obj}/>)}
+				</tbody>
+			</table>
+		</div>
     );
 }
 
-function ObjectiveItem({obj}) {
+function ObjectiveItem({index, obj}) {
 	const [status, setStatus] = useState(false)
 
 	const typeDict = {
@@ -56,7 +59,7 @@ function ObjectiveItem({obj}) {
 	}
 
 	return (
-		<tr>
+		<tr className={index % 2 ? "even-row" : "odd-row"}>
 			<td>{typeDict[obj.type]}</td>
 			<td>{obj.name}</td>
 			<td>{obj.drop}<span className="subtext infusion-text" title={data.infusionDescription[delveInfusion]}>{delveInfusion}</span></td>
@@ -65,6 +68,10 @@ function ObjectiveItem({obj}) {
 				className={`${status ? "complete" : "incomplete"}`}
 			>
 				{status ? "Complete" : "Incomplete"}
+			</td>
+			<td>
+				{/* <FontAwesomeIcon icon={faCompass}/> */}
+				<FontAwesomeIcon icon={faTrash}/>
 			</td>
 		</tr>
 	);

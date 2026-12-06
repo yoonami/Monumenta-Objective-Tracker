@@ -6,9 +6,10 @@ body {
 #navbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   width: 100%;
-  background-color: pink;
+  background-color: aliceblue;
+  color: royalblue;
 }
 
 #main-section {
@@ -37,19 +38,32 @@ body {
   width: 400px;
 }
 
-#button-shortcuts {
-  display: flex;
+#button-shortcuts legend{
+  font-size: small;
 }
 
-#button-shortcuts div{
-  display: flex;
-  flex-direction: column;
+button {
+  font-size: medium;
+  font-weight: 600;
+  border-radius: 2px;
+  border: none;
+  box-shadow: 1px 1px #999999;
+  margin: 0 5px;
 }
 
-#button-shortcuts fieldset {
-  display: grid;
-  grid-column: span 2;
-  border: black 1px solid;
+button:hover {
+  cursor: pointer;
+  filter: brightness(0.9);
+}
+
+.warning-button {
+  background-color: darkred;
+  color: aliceblue;
+}
+
+.default-button {
+  background-color: royalblue;
+  color: aliceblue;
 }
 
 #search-options {
@@ -68,13 +82,18 @@ body {
   background-color: #ccc;
 }
 
+#table-container {
+  height: 500px;
+  overflow-y: scroll;
+}
 
 #objectives-table {
-  background-color: azure;
-  width: 1000px;
+  background-color: aliceblue;
+  width: 90vw;
 }
 
 #objectives-table thead {
+  color: royalblue;
   text-align: left;
 }
 
@@ -84,6 +103,14 @@ body {
 
 .objectives-status-column {
   width: 8em;
+}
+
+.odd-row {
+  background-color: white;
+}
+
+.even-row {
+  background-color: aliceblue;
 }
 
 .incomplete {

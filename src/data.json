@@ -263,6 +263,12 @@
 			"type": 3,
 			"alias": null,
 			"drop": "Dust of the Herald"
+		},
+		{
+			"name": "The Tolumaeus",
+			"type": 3,
+			"alias": null,
+			"drop": "Dust of the Herald"
 		}
 	],
 	"delveInfusions" : {

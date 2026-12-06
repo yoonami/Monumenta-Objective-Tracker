@@ -9,8 +9,21 @@ import './App.css'
 function App() {
   const [objectives, setObjectives] = useState([]);
 
-  const addObjective = (obj) => {
-    setObjectives([...objectives, obj]);
+  const addObjective = (objToAdd) => {
+    if (!objectives.find((obj) => obj.name === objToAdd.name))
+    {
+      setObjectives([...objectives, objToAdd]);
+    }
+  }
+
+  const addMultipleObjectives = (objToAdd) => {
+    const a = new Set(objectives);
+    const b = new Set(objToAdd);
+    setObjectives(Array.from(a.union(b)));
+  }
+
+  const clearObjectives = () => {
+    setObjectives([]);
   }
 
   return (
@@ -18,8 +31,8 @@ function App() {
       <Navbar/>
       <section id="main-section">
         <Clock/>
-        <SearchBar addObjective = {addObjective} />
-        <ObjectiveTable objectives = {objectives}/>
+        <SearchBar clearObjectives={clearObjectives} addObjective={addObjective} addMultipleObjectives={addMultipleObjectives}/>
+        <ObjectiveTable objectives={objectives}/>
       </section>
     </>
   )

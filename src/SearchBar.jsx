@@ -2,7 +2,7 @@ import data from './data.json'
 import { useEffect, useState, useContext, createContext } from "react";
 
 const SearchContext = createContext();
-export default function SearchBar({addObjective})
+export default function SearchBar({clearObjectives, addObjective, addMultipleObjectives})
 {
     {/* TODO: add dynamic search bar that finds objective based on 
 	    name,
@@ -30,6 +30,16 @@ export default function SearchBar({addObjective})
         });
     }
 
+    const onShortcutButtonClick = (e) => {
+        const criteria = e.target.value.split("=");
+        const objectivesToAdd = data.objectives.filter((obj) => obj[criteria[0]] == criteria[1]);
+        addMultipleObjectives(objectivesToAdd)
+    }
+
+    const onClearButtonClick = () => {
+        if(confirm("Are you sure you want to clear all objectives from the table?")) clearObjectives();
+    }
+
     return (
         <>
             <input 
@@ -53,18 +63,18 @@ export default function SearchBar({addObjective})
                 <input type="checkbox" id="pois" name="pois" value={data.objectiveType.R3POI} checked={filters[data.objectiveType.R3POI]} onChange={onFilterChange}/>
                 <label htmlFor="pois">R3 PoIs</label><br/>
 	        </section>
-            {/* <section id="button-shortcuts">
+            <section id="button-shortcuts">
                 <fieldset>
-                    <legend>Add/Remove</legend>
-                    <button>R3 POIs</button>
-                    <button>Wolfswood POIs</button>
-                    <button>Pelias' Keep POIs</button>
-                    <button>Star Point POIs</button>
-                    <button>R3 Dungeons</button>
+                    <button className="warning-button" onClick={onClearButtonClick}>Clear</button>
+                    <button className="default-button" value={"type=3"} onClick={onShortcutButtonClick}>R3 PoIs</button>
+                    <button className="default-button" value={"drop=Fenian Flower"} onClick={onShortcutButtonClick}>Wolfswood POIs</button>
+                    <button className="default-button" value={"drop=Iridium Catalyst"} onClick={onShortcutButtonClick}>Pelias' Keep POIs</button>
+                    <button className="default-button" value={"drop=Dust of the Herald"} onClick={onShortcutButtonClick}>Star Point POIs</button>
+                    {/* <button>R3 Dungeons</button>
                     <button>R2 Dungeons</button>
-                    <button>R1 Dungeons</button>
+                    <button>R1 Dungeons</button> */}
                 </fieldset>
-            </section> */}
+            </section>
         </>
     );
 }
