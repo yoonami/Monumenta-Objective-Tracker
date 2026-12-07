@@ -269,6 +269,12 @@
 			"type": 3,
 			"alias": null,
 			"drop": "Dust of the Herald"
+		},
+		{
+			"name": "Fathom's Reach",
+			"type": 3,
+			"alias": null,
+			"drop": "Dust of the Herald"
 		}
 	],
 	"delveInfusions" : {

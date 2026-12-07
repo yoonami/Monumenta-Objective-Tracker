@@ -26,13 +26,19 @@ function App() {
     setObjectives([]);
   }
 
+  const deleteObjective = (name) => {
+    const index = objectives.findIndex((obj) => obj.name === name);
+    let newObjectives = (objectives.slice(0,index)).concat(objectives.slice(index+1,objectives.length));
+    setObjectives(newObjectives);
+  }
+
   return (
     <>
       <Navbar/>
       <section id="main-section">
         <Clock/>
         <SearchBar clearObjectives={clearObjectives} addObjective={addObjective} addMultipleObjectives={addMultipleObjectives}/>
-        <ObjectiveTable objectives={objectives}/>
+        <ObjectiveTable objectives={objectives} deleteObjective={deleteObjective}/>
       </section>
     </>
   )

@@ -10,6 +10,7 @@ export default function SearchBar({clearObjectives, addObjective, addMultipleObj
         and excludes objectives that already exist in the list
 	--> */}
     const [query, setQuery] = useState("");
+    const [searchBarFocus, setSearchBarFocus] = useState(false);
     const [filters, setFilters] = useState(
         {
             [data.objectiveType.R1DUNGEON]: true,
@@ -42,17 +43,6 @@ export default function SearchBar({clearObjectives, addObjective, addMultipleObj
 
     return (
         <>
-            <input 
-                id="objective-search-bar" 
-                type="text" 
-                placeholder="Objective name"
-                onChange={onInputChange}
-
-            />
-            <SearchContext.Provider value={addObjective}>
-                <SearchOptions query={query} filters={filters}/>
-            </SearchContext.Provider>
-            
             <section id="filters">
                 <input type="checkbox" id="r1" name="r1" value={data.objectiveType.R1DUNGEON} checked={filters[data.objectiveType.R1DUNGEON]} onChange={onFilterChange}/>
                 <label htmlFor="r1">R1 Dungeons</label><br/>
@@ -63,17 +53,28 @@ export default function SearchBar({clearObjectives, addObjective, addMultipleObj
                 <input type="checkbox" id="pois" name="pois" value={data.objectiveType.R3POI} checked={filters[data.objectiveType.R3POI]} onChange={onFilterChange}/>
                 <label htmlFor="pois">R3 PoIs</label><br/>
 	        </section>
+            <section id="search-bar-section">
+                <input 
+                id="objective-search-bar" 
+                type="text" 
+                placeholder="Objective name"
+                onChange={onInputChange}
+                onFocus={() => setSearchBarFocus(true)}
+                onBlur={() => setSearchBarFocus(false)}
+                />
+                {searchBarFocus ? <SearchContext.Provider value={addObjective}>
+                    <SearchOptions query={query} filters={filters}/>
+                </SearchContext.Provider> : <></>}
+            </section>
             <section id="button-shortcuts">
-                <fieldset>
-                    <button className="warning-button" onClick={onClearButtonClick}>Clear</button>
-                    <button className="default-button" value={"type=3"} onClick={onShortcutButtonClick}>R3 PoIs</button>
-                    <button className="default-button" value={"drop=Fenian Flower"} onClick={onShortcutButtonClick}>Wolfswood POIs</button>
-                    <button className="default-button" value={"drop=Iridium Catalyst"} onClick={onShortcutButtonClick}>Pelias' Keep POIs</button>
-                    <button className="default-button" value={"drop=Dust of the Herald"} onClick={onShortcutButtonClick}>Star Point POIs</button>
-                    {/* <button>R3 Dungeons</button>
-                    <button>R2 Dungeons</button>
-                    <button>R1 Dungeons</button> */}
-                </fieldset>
+                <button className="warning-button" onClick={onClearButtonClick}>Clear</button>
+                <button className="default-button" value={"type=2"} onClick={onShortcutButtonClick}>R3 Dungeons</button>
+                <button className="default-button" value={"type=1"} onClick={onShortcutButtonClick}>R2 Dungeons</button>
+                <button className="default-button" value={"type=0"} onClick={onShortcutButtonClick}>R1 Dungeons</button>
+                <button className="default-button" value={"type=3"} onClick={onShortcutButtonClick}>R3 PoIs</button>
+                <button className="default-button" value={"drop=Fenian Flower"} onClick={onShortcutButtonClick}>Wolfswood POIs</button>
+                <button className="default-button" value={"drop=Iridium Catalyst"} onClick={onShortcutButtonClick}>Pelias' Keep POIs</button>
+                <button className="default-button" value={"drop=Dust of the Herald"} onClick={onShortcutButtonClick}>Star Point POIs</button>
             </section>
         </>
     );

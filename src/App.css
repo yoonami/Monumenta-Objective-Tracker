@@ -1,3 +1,7 @@
+:root {
+  --warning-color: #bd3f12;
+}
+
 body {
   display:flex;
   flex-direction: column;
@@ -10,6 +14,7 @@ body {
   width: 100%;
   background-color: aliceblue;
   color: royalblue;
+  border-bottom: 1px solid lightblue;
 }
 
 #main-section {
@@ -34,21 +39,23 @@ body {
   color: #777777;
 }
 
-#objective-search-bar {
-  width: 400px;
-}
-
-#button-shortcuts legend{
-  font-size: small;
+#button-shortcuts{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background-color: aliceblue;
+  padding: 10px;
+  max-width: 800px;
 }
 
 button {
+  width: 10em;
   font-size: medium;
   font-weight: 600;
   border-radius: 2px;
   border: none;
   box-shadow: 1px 1px #999999;
-  margin: 0 5px;
+  margin: 5px;
 }
 
 button:hover {
@@ -57,7 +64,7 @@ button:hover {
 }
 
 .warning-button {
-  background-color: darkred;
+  background-color: var(--warning-color);
   color: aliceblue;
 }
 
@@ -66,7 +73,30 @@ button:hover {
   color: aliceblue;
 }
 
+/**
+* SEARCH BAR
+*/
+
+#search-bar-section {
+  margin: 0 0 20px 0;
+}
+
+#search-bar-section input {
+  margin-top: 5px;
+  height: 2em;
+  border: 2px solid lightblue;
+  border-radius: 5px;
+  font-size: medium;
+}
+
+#objective-search-bar {
+  width: 400px;
+}
+
 #search-options {
+  background-color: aliceblue;
+  position: absolute;
+  z-index: 10;
   width: 400px;
   max-height: 250px;
   overflow-y: scroll;
@@ -82,7 +112,12 @@ button:hover {
   background-color: #ccc;
 }
 
+/**
+* TABLE
+*/
+
 #table-container {
+  margin: 50px 0;
   height: 500px;
   overflow-y: scroll;
 }
@@ -119,4 +154,9 @@ button:hover {
 
 .complete {
   background-color: lightgreen;
+}
+
+.trash-icon:hover {
+  cursor: pointer;
+  color: var(--warning-color);
 }

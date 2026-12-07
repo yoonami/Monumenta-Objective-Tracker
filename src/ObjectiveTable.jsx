@@ -3,25 +3,20 @@ import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faCompass } from "@fortawesome/free-solid-svg-icons";
 
-export default function ObjectiveTable({objectives})
+export default function ObjectiveTable({objectives, deleteObjective})
 {
     {/* <!-- TODO: 
 	    allow sorting by region, name, type 
 	    have items link to their respective monu wiki page (if they have one; wf...)
-	    rewards should have subtext with delve infusion stat associated it
 
 	    have some way to get assets for delve mats because pictures are nice
-	    and for the objective names, have a icon of the associated fragment
 
 	    color code rows:
 	    green - complete
 	    red - incomplete
 
 		icon:
-		star - new instance can be opened/weekly reward reset
-
-	    keyboard shortcut for changing completion status for selected row(s)
-	    - on hover, press F
+		compass red/green to indicate whether a new instance can be opened/weekly reward reset
 	--> */}
 
     return (
@@ -36,14 +31,14 @@ export default function ObjectiveTable({objectives})
 					</tr>
 				</thead>
 				<tbody>
-					{objectives.map((obj, index) => <ObjectiveItem key={index} index={index} obj={obj}/>)}
+					{objectives.map((obj, index) => <ObjectiveItem key={index} index={index} obj={obj} deleteObjective={deleteObjective}/>)}
 				</tbody>
 			</table>
 		</div>
     );
 }
 
-function ObjectiveItem({index, obj}) {
+function ObjectiveItem({index, obj, deleteObjective}) {
 	const [status, setStatus] = useState(false)
 
 	const typeDict = {
@@ -58,6 +53,10 @@ function ObjectiveItem({index, obj}) {
 		setStatus(!status);
 	}
 
+	const onDeleteButtonClick = () => {
+		deleteObjective(obj.name);
+	}
+
 	return (
 		<tr className={index % 2 ? "even-row" : "odd-row"}>
 			<td>{typeDict[obj.type]}</td>
@@ -65,13 +64,13 @@ function ObjectiveItem({index, obj}) {
 			<td>{obj.drop}<span className="subtext infusion-text" title={data.infusionDescription[delveInfusion]}>{delveInfusion}</span></td>
 			<td 
 				onClick={toggleComplete}
-				className={`${status ? "complete" : "incomplete"}`}
+				className={`status-column ${status ? "complete" : "incomplete"}`}
 			>
 				{status ? "Complete" : "Incomplete"}
 			</td>
 			<td>
 				{/* <FontAwesomeIcon icon={faCompass}/> */}
-				<FontAwesomeIcon icon={faTrash}/>
+				<FontAwesomeIcon className="trash-icon" onClick={onDeleteButtonClick} icon={faTrash}/>
 			</td>
 		</tr>
 	);
