@@ -1,9 +1,12 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
+import App from './App.jsx';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { CookiesProvider } from 'react-cookie';
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+  <CookiesProvider defaultSetOptions={{path:"/"}}>
+    <StrictMode>
+      <App />
+    </StrictMode>
+  </CookiesProvider>
 )

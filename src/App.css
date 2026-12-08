@@ -1,5 +1,10 @@
 :root {
   --warning-color: #bd3f12;
+  --shadow: 1px 1px #999999;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
@@ -40,9 +45,8 @@ body {
 }
 
 #button-shortcuts{
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
   background-color: aliceblue;
   padding: 10px;
   max-width: 800px;
@@ -50,11 +54,12 @@ body {
 
 button {
   width: 10em;
+  height: 2em;
   font-size: medium;
   font-weight: 600;
   border-radius: 2px;
   border: none;
-  box-shadow: 1px 1px #999999;
+  box-shadow: var(--shadow);
   margin: 5px;
 }
 
@@ -89,18 +94,29 @@ button:hover {
   font-size: medium;
 }
 
-#objective-search-bar {
+input#objective-search-bar {
   width: 400px;
+  padding: 0 5px;
+  margin: 0;
+  border-radius: 0;
+  border: 1px black solid;
+}
+
+input#objective-search-bar:focus {
+  outline: none;
 }
 
 #search-options {
+  /* visibility: hidden; */
   background-color: aliceblue;
   position: absolute;
   z-index: 10;
   width: 400px;
+  padding: 0 5px;
   max-height: 250px;
   overflow-y: scroll;
   border: solid 1px black;
+  border-top: none;
 }
 
 #search-options p {

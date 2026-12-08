@@ -36,12 +36,12 @@ export default function Clock()
     }
 
     const formatTime = () => {
-        const days = differenceInDays(nextReset, time);
-        const hours = differenceInHours(nextReset, time) % 24;
-        const minutes = (differenceInMinutes(nextReset, time) % 60) + (differenceInSeconds % 60 == 0 ? 0 : 1);
+        const days = differenceInDays(nextReset, time).toString();
+        const hours = (differenceInHours(nextReset, time) % 24).toString();
+        const minutes = ((differenceInMinutes(nextReset, time) % 60) + (differenceInSeconds % 60 == 0 ? 0 : 1)).toString();
 
         return (
-            <>{ days } D : { hours } H : { minutes } M</>
+            <>{ days.padStart(2,"0") }D : { hours.padStart(2,"0") }H : { minutes.padStart(2,"0") }M</>
         );
 
     }

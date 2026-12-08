@@ -1,14 +1,16 @@
 import data from './data.json'
-import { useEffect, useState, useContext, createContext } from "react";
+import { 
+    useEffect, 
+    useState, 
+    useContext, 
+    createContext,
+    useRef
+} 
+from "react";
 
 const SearchContext = createContext();
-export default function SearchBar({clearObjectives, addObjective, addMultipleObjectives})
+export default function SearchBar({filterCookie, updateFilterCookie, clearObjectives, addObjective, addMultipleObjectives})
 {
-    {/* TODO: add dynamic search bar that finds objective based on 
-	    name,
-	    alias
-        and excludes objectives that already exist in the list
-	--> */}
     const [query, setQuery] = useState("");
     const [searchBarFocus, setSearchBarFocus] = useState(false);
     const [filters, setFilters] = useState(
@@ -19,22 +21,33 @@ export default function SearchBar({clearObjectives, addObjective, addMultipleObj
             [data.objectiveType.R3POI]: true
         }
     );
+    const ref = useRef(null);
+
+    useEffect(() => {
+        if(filterCookie) setFilters(filterCookie);
+
+        const handleClickOut = (event) => {
+            if (ref.current && !ref.current.contains(event.target)) setSearchBarFocus(false);
+        }
+
+        document.addEventListener("mousedown", handleClickOut);
+        return () => document.removeEventListener("mousedown", handleClickOut)
+    }, []);
 
     const onInputChange = (e) => {
         setQuery(e.target.value);
     }
 
     const onFilterChange = (e) => {
-        setFilters({
-            ...filters,
-            [e.target.value]: e.target.checked
-        });
+        const newFilterValue = {...filters, [e.target.value]: e.target.checked}
+        setFilters(newFilterValue);
+        updateFilterCookie(newFilterValue);
     }
 
     const onShortcutButtonClick = (e) => {
         const criteria = e.target.value.split("=");
         const objectivesToAdd = data.objectives.filter((obj) => obj[criteria[0]] == criteria[1]);
-        addMultipleObjectives(objectivesToAdd)
+        addMultipleObjectives(objectivesToAdd);
     }
 
     const onClearButtonClick = () => {
@@ -53,16 +66,15 @@ export default function SearchBar({clearObjectives, addObjective, addMultipleObj
                 <input type="checkbox" id="pois" name="pois" value={data.objectiveType.R3POI} checked={filters[data.objectiveType.R3POI]} onChange={onFilterChange}/>
                 <label htmlFor="pois">R3 PoIs</label><br/>
 	        </section>
-            <section id="search-bar-section">
+            <section id="search-bar-section" ref={ref}>
                 <input 
-                id="objective-search-bar" 
-                type="text" 
-                placeholder="Objective name"
-                onChange={onInputChange}
-                onFocus={() => setSearchBarFocus(true)}
-                onBlur={() => setSearchBarFocus(false)}
+                    id="objective-search-bar" 
+                    type="text" 
+                    placeholder="Objective name"
+                    onChange={onInputChange}
+                    onFocus={() => setSearchBarFocus(true)}
                 />
-                {searchBarFocus ? <SearchContext.Provider value={addObjective}>
+                {searchBarFocus ? <SearchContext.Provider value={{setSearchBarFocus,addObjective}}>
                     <SearchOptions query={query} filters={filters}/>
                 </SearchContext.Provider> : <></>}
             </section>
@@ -103,17 +115,17 @@ function SearchOptions({query, filters})
     );
 }
 
-function SearchOption({name, alias}) {
-    const addObjective = useContext(SearchContext);
+function SearchOption({name, alias}) { 
+    const { setSearchBarFocus, addObjective } = useContext(SearchContext);
 
     const addSearchOptionToTable = () => {
-        const objToAdd = data.objectives.find((obj) => obj.name === name);
-        addObjective(objToAdd);
+        addObjective(name);
+        setSearchBarFocus(false);
     }
 
     return (
         <p
-            onClick={addSearchOptionToTable}
+            onClick={(addSearchOptionToTable)}
         >
             {name}
             <span className="subtext">{alias}</span>

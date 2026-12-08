@@ -1,21 +1,43 @@
-import Navbar from './Navbar'
-import Clock from './Clock'
-import SearchBar from './SearchBar'
-import ObjectiveTable from './ObjectiveTable'
-import { useState } from 'react'
+import data from "./data.json";
+import Navbar from "./Navbar";
+import Clock from "./Clock";
+import SearchBar from "./SearchBar";
+import ObjectiveTable from "./ObjectiveTable";
+import { useState, useEffect } from "react";
+import { useCookies } from "react-cookie";
 
 import './App.css'
 
 function App() {
   const [objectives, setObjectives] = useState([]);
+  const [cookies, setCookie, removeCookie] = useCookies(["filters", "objectives"]);
 
-  const addObjective = (objToAdd) => {
-    if (!objectives.find((obj) => obj.name === objToAdd.name))
+  const updateCookie = (key, value) => {
+    setCookie(key, value);
+  }
+
+  useEffect(() => {
+    if(cookies.objectives) setObjectives(cookies.objectives);
+  },[]);
+
+  /**
+   * Add a single objective
+   * @param {string} objName Name of the objective to be added
+   */
+  const addObjective = (objName) => {
+    if (!objectives.find((obj) => obj.name === objName))
     {
-      setObjectives([...objectives, objToAdd]);
+      const objToAdd = data.objectives.find((obj) => obj.name === objName);
+      let newObjectives = [...objectives, objToAdd];
+      setObjectives(newObjectives);
+      setCookie("objectives", newObjectives);
     }
   }
 
+  /**
+   * Add an array of objectives
+   * @param {Array} objToAdd List of objective objects
+   */
   const addMultipleObjectives = (objToAdd) => {
     const a = new Set(objectives);
     const b = new Set(objToAdd);
@@ -26,10 +48,12 @@ function App() {
     setObjectives([]);
   }
 
+  /**
+   * Given the name of an objective, remove it from the objectives state object
+   * @param {string} name Name of the objective to remove
+   */
   const deleteObjective = (name) => {
-    const index = objectives.findIndex((obj) => obj.name === name);
-    let newObjectives = (objectives.slice(0,index)).concat(objectives.slice(index+1,objectives.length));
-    setObjectives(newObjectives);
+    setObjectives(objectives.filter((obj) => obj.name !== name));
   }
 
   return (
@@ -37,7 +61,7 @@ function App() {
       <Navbar/>
       <section id="main-section">
         <Clock/>
-        <SearchBar clearObjectives={clearObjectives} addObjective={addObjective} addMultipleObjectives={addMultipleObjectives}/>
+        <SearchBar filterCookie={cookies.filters} updateFilterCookie={(v) => updateCookie("filters", v)} clearObjectives={clearObjectives} addObjective={addObjective} addMultipleObjectives={addMultipleObjectives}/>
         <ObjectiveTable objectives={objectives} deleteObjective={deleteObjective}/>
       </section>
     </>
