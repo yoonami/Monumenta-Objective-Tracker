@@ -46,7 +46,7 @@ export default function SearchBar({filterCookie, updateFilterCookie, clearObject
 
     const onShortcutButtonClick = (e) => {
         const criteria = e.target.value.split("=");
-        const objectivesToAdd = data.objectives.filter((obj) => obj[criteria[0]] == criteria[1]);
+        const objectivesToAdd = data.objectives.filter((obj) => obj[criteria[0]] == criteria[1]).map((obj) => obj.name);
         addMultipleObjectives(objectivesToAdd);
     }
 

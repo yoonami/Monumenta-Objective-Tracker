@@ -1,9 +1,16 @@
 import data from './data.json';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faCompass } from "@fortawesome/free-solid-svg-icons";
 
-export default function ObjectiveTable({objectives, deleteObjective})
+const typeDict = {
+	0: "R1 Dungeon", 
+	1: "R2 Dungeon",
+	2: "R3 Dungeon",
+	3: "R3 PoI"
+}
+
+export default function ObjectiveTable({objectiveItems, updateObjective, deleteObjective})
 {
     {/* <!-- TODO: 
 	    allow sorting by region, name, type 
@@ -31,37 +38,43 @@ export default function ObjectiveTable({objectives, deleteObjective})
 					</tr>
 				</thead>
 				<tbody>
-					{objectives.map((obj, index) => <ObjectiveItem key={index} index={index} obj={obj} deleteObjective={deleteObjective}/>)}
+					{objectiveItems.map((item, index) => {
+						const objData = data.objectives.find((obj) => obj.name === item.name);
+						return <ObjectiveItem 
+									key={index} 
+									index={index} 
+									item={item} 
+									objData={objData} 
+									updateObjective={updateObjective} 
+									deleteObjective={deleteObjective}
+								/>
+					})}
 				</tbody>
 			</table>
 		</div>
     );
 }
 
-function ObjectiveItem({index, obj, deleteObjective}) {
-	const [status, setStatus] = useState(false)
+function ObjectiveItem({index, item, objData, updateObjective, deleteObjective}) {
+	const [status, setStatus] = useState(item.completion);
 
-	const typeDict = {
-		0: "R1 Dungeon", 
-		1: "R2 Dungeon",
-		2: "R3 Dungeon",
-		3: "R3 PoI"
-	}
-	const delveInfusion = data.delveInfusions[obj.drop];
+	const delveInfusion = data.delveInfusions[objData.drop];
 
 	const toggleComplete = () => {
-		setStatus(!status);
+		let newStatus = !status;
+		updateObjective({...item, completion: newStatus});
+		setStatus(newStatus);
 	}
 
 	const onDeleteButtonClick = () => {
-		deleteObjective(obj.name);
+		deleteObjective(objData.name);
 	}
 
 	return (
 		<tr className={index % 2 ? "even-row" : "odd-row"}>
-			<td>{typeDict[obj.type]}</td>
-			<td>{obj.name}</td>
-			<td>{obj.drop}<span className="subtext infusion-text" title={data.infusionDescription[delveInfusion]}>{delveInfusion}</span></td>
+			<td>{typeDict[objData.type]}</td>
+			<td>{objData.name}</td>
+			<td>{objData.drop}<span className="subtext infusion-text" title={data.infusionDescription[delveInfusion]}>{delveInfusion}</span></td>
 			<td 
 				onClick={toggleComplete}
 				className={`status-column ${status ? "complete" : "incomplete"}`}
@@ -69,7 +82,7 @@ function ObjectiveItem({index, obj, deleteObjective}) {
 				{status ? "Complete" : "Incomplete"}
 			</td>
 			<td>
-				{/* <FontAwesomeIcon icon={faCompass}/> */}
+				<FontAwesomeIcon style={{color: 'black'}} icon={faCompass}/>
 				<FontAwesomeIcon className="trash-icon" onClick={onDeleteButtonClick} icon={faTrash}/>
 			</td>
 		</tr>

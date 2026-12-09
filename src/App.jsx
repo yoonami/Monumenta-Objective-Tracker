@@ -9,43 +9,56 @@ import { useCookies } from "react-cookie";
 import './App.css'
 
 function App() {
-  const [objectives, setObjectives] = useState([]);
+  const [objectiveItems, setObjectiveItems] = useState([]);
+  const [nextReset, setNextReset] = useState();
   const [cookies, setCookie, removeCookie] = useCookies(["filters", "objectives"]);
 
-  const updateCookie = (key, value) => {
-    setCookie(key, value);
-  }
-
   useEffect(() => {
-    if(cookies.objectives) setObjectives(cookies.objectives);
+    if(cookies.objectives) setObjectiveItems(cookies.objectives);
   },[]);
 
   /**
-   * Add a single objective
+   * 
+   * @param {Array} newObjectives Array of objective items to be saved to state and cookies
+   */
+  const saveObjectives = (newObjectives) => {
+    setObjectiveItems(newObjectives)
+    setCookie("objectives", newObjectives);
+  }
+
+  /**
+   * 
+   * @param {Date} t Date object of the next weekly reset
+   */
+  const setReset = (t) => {
+
+  }
+
+  /**
+   * Add a single objective item
    * @param {string} objName Name of the objective to be added
    */
   const addObjective = (objName) => {
-    if (!objectives.find((obj) => obj.name === objName))
+    if (!objectiveItems.find((item) => item.name === objName))
     {
-      const objToAdd = data.objectives.find((obj) => obj.name === objName);
-      let newObjectives = [...objectives, objToAdd];
-      setObjectives(newObjectives);
-      setCookie("objectives", newObjectives);
+      let newObjectiveItems = [...objectiveItems, { name: objName, completion: false, time: new Date() }];
+      saveObjectives(newObjectiveItems);
     }
   }
 
   /**
    * Add an array of objectives
-   * @param {Array} objToAdd List of objective objects
+   * @param {Array} objToAdd List of objective names
    */
   const addMultipleObjectives = (objToAdd) => {
-    const a = new Set(objectives);
-    const b = new Set(objToAdd);
-    setObjectives(Array.from(a.union(b)));
+    let newObjectiveItems = objectiveItems;
+    let nonDuplicateObjectives = objToAdd.filter((obj) => !newObjectiveItems.find((item) => item.name === obj));
+    newObjectiveItems = newObjectiveItems.concat(nonDuplicateObjectives.map((obj) => ({name: obj, completion: false, time: new Date()})));
+    saveObjectives(newObjectiveItems);
   }
 
   const clearObjectives = () => {
-    setObjectives([]);
+    saveObjectives([]);
   }
 
   /**
@@ -53,7 +66,23 @@ function App() {
    * @param {string} name Name of the objective to remove
    */
   const deleteObjective = (name) => {
-    setObjectives(objectives.filter((obj) => obj.name !== name));
+    let newObjectiveItems = objectiveItems.filter((item) => item.name !== name)
+    saveObjectives(newObjectiveItems);
+  }
+
+  /**
+   * Replace the pre-existing item in the array with the given one
+   * @param {Object} itemToUpdate 
+   */
+  const updateObjective = (itemToUpdate) => {
+    let newObjectiveItems = objectiveItems.reduce((arr, item) => {
+      if(item.name === itemToUpdate.name) {
+        item = itemToUpdate;
+      }
+      arr.push(item);
+      return arr;
+    },[]);
+    saveObjectives(newObjectiveItems);
   }
 
   return (
@@ -61,8 +90,14 @@ function App() {
       <Navbar/>
       <section id="main-section">
         <Clock/>
-        <SearchBar filterCookie={cookies.filters} updateFilterCookie={(v) => updateCookie("filters", v)} clearObjectives={clearObjectives} addObjective={addObjective} addMultipleObjectives={addMultipleObjectives}/>
-        <ObjectiveTable objectives={objectives} deleteObjective={deleteObjective}/>
+        <SearchBar 
+          filterCookie={cookies.filters} 
+          updateFilterCookie={(value) => setCookie("filters", value)} 
+          clearObjectives={clearObjectives} 
+          addObjective={addObjective} 
+          addMultipleObjectives={addMultipleObjectives}
+        />
+        <ObjectiveTable objectiveItems={objectiveItems} deleteObjective={deleteObjective} updateObjective={updateObjective}/>
       </section>
     </>
   )
