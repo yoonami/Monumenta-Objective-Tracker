@@ -1,4 +1,3 @@
-import data from "./data.json";
 import Navbar from "./Navbar";
 import Clock from "./Clock";
 import SearchBar from "./SearchBar";
