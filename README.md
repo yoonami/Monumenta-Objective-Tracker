@@ -1,3 +1,5 @@
 # Monumenta Objective Tracker
 
-This is mostly for tracking completion of weekly objectives.
+Keep track of weekly objectives in Monumenta.
+
+Note: Right now the reset indicator is not functional yet, and objectives must be manually managed. 
