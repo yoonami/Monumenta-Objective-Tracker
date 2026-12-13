@@ -9,7 +9,7 @@ import {
 from "react";
 
 const SearchContext = createContext();
-export default function SearchBar({filterCookie, updateFilterCookie, clearObjectives, addObjective, addMultipleObjectives})
+export default function SearchBar({storedFilters, updateFilters, clearObjectives, addObjective, addMultipleObjectives})
 {
     const [query, setQuery] = useState("");
     const [searchBarFocus, setSearchBarFocus] = useState(false);
@@ -24,7 +24,7 @@ export default function SearchBar({filterCookie, updateFilterCookie, clearObject
     const ref = useRef(null);
 
     useEffect(() => {
-        if(filterCookie) setFilters(filterCookie);
+        if(storedFilters) setFilters(storedFilters);
 
         const handleClickOut = (event) => {
             if (ref.current && !ref.current.contains(event.target)) setSearchBarFocus(false);
@@ -41,7 +41,7 @@ export default function SearchBar({filterCookie, updateFilterCookie, clearObject
     const onFilterChange = (e) => {
         const newFilterValue = {...filters, [e.target.value]: e.target.checked}
         setFilters(newFilterValue);
-        updateFilterCookie(newFilterValue);
+        updateFilters(newFilterValue);
     }
 
     const onShortcutButtonClick = (e) => {
