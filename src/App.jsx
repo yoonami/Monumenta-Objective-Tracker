@@ -3,14 +3,12 @@ import Clock from "./Clock";
 import SearchBar from "./SearchBar";
 import ObjectiveTable from "./ObjectiveTable";
 import { useState, useEffect } from "react";
-// import { useCookies } from "react-cookie";
 
 import './App.css'
 
 function App() {
   const [objectiveItems, setObjectiveItems] = useState([]);
   const [nextReset, setNextReset] = useState();
-  // const [cookies, setCookie, removeCookie] = useCookies(["filters", "objectives"]);
 
   useEffect(() => {
     const preExistingObjectives = localStorage.getItem("objectiveItems");
@@ -99,7 +97,7 @@ function App() {
           addObjective={addObjective} 
           addMultipleObjectives={addMultipleObjectives}
         />
-        <ObjectiveTable objectiveItems={objectiveItems} deleteObjective={deleteObjective} updateObjective={updateObjective}/>
+        <ObjectiveTable nextReset={nextReset} objectiveItems={objectiveItems} deleteObjective={deleteObjective} updateObjective={updateObjective}/>
       </section>
     </>
   )
