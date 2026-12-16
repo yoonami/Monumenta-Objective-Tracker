@@ -9,7 +9,6 @@
 
 body {
   height: 100vh;
-  background-color: aliceblue;
   display:flex;
   flex-direction: column;
 }
@@ -28,6 +27,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  background-color: aliceblue;
 }
 
 #filters {
