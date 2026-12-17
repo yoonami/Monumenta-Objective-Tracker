@@ -10,7 +10,13 @@ const typeDict = {
 	3: "R3 PoI"
 }
 
-export default function ObjectiveTable({objectiveItems, updateObjective, deleteObjective})
+const newInstanceAvailable = (creationDate, resetDate) => {
+	let lowerbound = new Date(resetDate);
+	lowerbound.setDate(lowerbound.getDate() - 7);
+	return creationDate >= lowerbound && creationDate < resetDate;
+}
+
+export default function ObjectiveTable({nextReset, objectiveItems, updateObjective, deleteObjective})
 {
     {/* <!-- TODO: 
 	    allow sorting by region, name, type 
@@ -47,6 +53,7 @@ export default function ObjectiveTable({objectiveItems, updateObjective, deleteO
 									objData={objData} 
 									updateObjective={updateObjective} 
 									deleteObjective={deleteObjective}
+									nextReset={nextReset}
 								/>
 					})}
 				</tbody>
@@ -55,7 +62,7 @@ export default function ObjectiveTable({objectiveItems, updateObjective, deleteO
     );
 }
 
-function ObjectiveItem({index, item, objData, updateObjective, deleteObjective}) {
+function ObjectiveItem({index, item, objData, updateObjective, deleteObjective, nextReset}) {
 	const [status, setStatus] = useState(item.completion);
 
 	const delveInfusion = data.delveInfusions[objData.drop];
@@ -82,7 +89,9 @@ function ObjectiveItem({index, item, objData, updateObjective, deleteObjective})
 				{status ? "Complete" : "Incomplete"}
 			</td>
 			<td>
-				<FontAwesomeIcon style={{color: 'black'}} icon={faCompass}/>
+				{newInstanceAvailable(item.time, nextReset) ? 
+				<FontAwesomeIcon style={{color: 'red'}} icon={faCompass}/>:
+				<FontAwesomeIcon style={{color: 'green'}} icon={faCompass}/>}
 				<FontAwesomeIcon className="trash-icon" onClick={onDeleteButtonClick} icon={faTrash}/>
 			</td>
 		</tr>

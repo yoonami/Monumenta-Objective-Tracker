@@ -6,32 +6,23 @@ import { useState, useEffect } from "react";
 
 import './App.css'
 
-function App() {
-  const [objectiveItems, setObjectiveItems] = useState([]);
-  const [nextReset, setNextReset] = useState();
+const getItemsFromLocalStorage = () => {
+  const preExistingObjectives = localStorage.getItem("objectiveItems");
+  return preExistingObjectives ? JSON.parse(preExistingObjectives) : [];
+}
 
-  useEffect(() => {
-    const preExistingObjectives = localStorage.getItem("objectiveItems");
-    if(preExistingObjectives) setObjectiveItems(JSON.parse(preExistingObjectives));
-  },[]);
+function App() {
+  const [objectiveItems, setObjectiveItems] = useState(getItemsFromLocalStorage());
+  const [nextReset, setNextReset] = useState(new Date(Date.UTC(0,0,0,0,0,0)));
 
   useEffect(() => {
     localStorage.setItem("objectiveItems", JSON.stringify(objectiveItems));
-
   }, [objectiveItems]);
 
   const getFromLocalStorage = (key) => (JSON.parse(localStorage.getItem(key)));
 
   const setLocalStorage = (key, value) => {
     localStorage.setItem(key, JSON.stringify(value));
-  }
-
-  /**
-   * 
-   * @param {Date} t Date object of the next weekly reset
-   */
-  const setReset = (t) => {
-
   }
 
   /**
@@ -89,7 +80,7 @@ function App() {
     <>
       <Navbar/>
       <section id="main-section">
-        <Clock/>
+        <Clock propagateNextReset={(t) => (setNextReset(t))}/>
         <SearchBar 
           storedFilters={getFromLocalStorage("filters")} 
           updateFilters={(value) => setLocalStorage("filters", value)} 

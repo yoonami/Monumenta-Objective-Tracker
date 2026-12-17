@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { differenceInDays, differenceInHours, differenceInMinutes, differenceInSeconds } from "date-fns";
 
-export default function Clock()
+export default function Clock({propagateNextReset})
 {
     const [time, setTime] = useState(new Date());
     const [nextReset, setNextReset] = useState(new Date());
@@ -13,6 +13,10 @@ export default function Clock()
             setTime(new Date());
         }, 1000);
     }, []);
+
+    useEffect(() => {
+        propagateNextReset(nextReset);
+    }, [nextReset])
 
     const getNextReset = () => 
     {
