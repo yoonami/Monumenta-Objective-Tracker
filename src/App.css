@@ -3,6 +3,16 @@
   --shadow: 1px 1px #999999;
 }
 
+::-webkit-scrollbar {
+  background-color: white;
+  width: 1000px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: wheat;
+  border-radius: 10px;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -24,6 +34,7 @@ body {
 }
 
 #main-section {
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -136,7 +147,7 @@ input#objective-search-bar:focus {
 #table-container {
   margin: 50px 0;
   height: 500px;
-  overflow-y: scroll;
+  overflow-x: scroll;
 }
 
 #objectives-table {
@@ -146,6 +157,9 @@ input#objective-search-bar:focus {
 }
 
 #objectives-table thead {
+  background: royalblue;
+  position: sticky;
+  top: 0;
   color: aliceblue;
   text-align: left;
 }

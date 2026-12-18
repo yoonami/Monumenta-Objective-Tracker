@@ -4,7 +4,7 @@ import SearchBar from "./SearchBar";
 import ObjectiveTable from "./ObjectiveTable";
 import { useState, useEffect } from "react";
 
-import './App.css'
+import "./App.css";
 
 const getItemsFromLocalStorage = () => {
   const preExistingObjectives = localStorage.getItem("objectiveItems");
