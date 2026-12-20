@@ -57,14 +57,22 @@ export default function SearchBar({storedFilters, updateFilters, clearObjectives
     return (
         <>
             <section id="filters">
-                <input type="checkbox" id="r1" name="r1" value={data.objectiveType.R1DUNGEON} checked={filters[data.objectiveType.R1DUNGEON]} onChange={onFilterChange}/>
-                <label htmlFor="r1">R1 Dungeons</label><br/>
-                <input type="checkbox" id="r2" name="r2" value={data.objectiveType.R2DUNGEON} checked={filters[data.objectiveType.R2DUNGEON]} onChange={onFilterChange}/>
-                <label htmlFor="r2">R2 Dungeons</label><br/>
-                <input type="checkbox" id="r3" name="r3" value={data.objectiveType.R3DUNGEON} checked={filters[data.objectiveType.R3DUNGEON]} onChange={onFilterChange}/>
-                <label htmlFor="r3">R3 Dungeons</label><br/><br/>
-                <input type="checkbox" id="pois" name="pois" value={data.objectiveType.R3POI} checked={filters[data.objectiveType.R3POI]} onChange={onFilterChange}/>
-                <label htmlFor="pois">R3 PoIs</label><br/>
+                <div>
+                    <input type="checkbox" id="r1" name="r1" value={data.objectiveType.R1DUNGEON} checked={filters[data.objectiveType.R1DUNGEON]} onChange={onFilterChange}/>
+                    <label htmlFor="r1">R1 Dungeons</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="r2" name="r2" value={data.objectiveType.R2DUNGEON} checked={filters[data.objectiveType.R2DUNGEON]} onChange={onFilterChange}/>
+                    <label htmlFor="r2">R2 Dungeons</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="r3" name="r3" value={data.objectiveType.R3DUNGEON} checked={filters[data.objectiveType.R3DUNGEON]} onChange={onFilterChange}/>
+                    <label htmlFor="r3">R3 Dungeons</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="pois" name="pois" value={data.objectiveType.R3POI} checked={filters[data.objectiveType.R3POI]} onChange={onFilterChange}/>
+                    <label htmlFor="pois">R3 PoIs</label>
+                </div>
 	        </section>
             <section id="search-bar-section" ref={ref}>
                 <input 

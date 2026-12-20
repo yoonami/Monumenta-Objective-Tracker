@@ -57,8 +57,7 @@ function App() {
    * @param {string} name Name of the objective to remove
    */
   const deleteObjective = (name) => {
-    let newObjectiveItems = objectiveItems.filter((item) => item.name !== name)
-    saveObjectives(newObjectiveItems);
+    setObjectiveItems(objectiveItems.filter((item) => item.name !== name));
   }
 
   /**
@@ -73,7 +72,7 @@ function App() {
       arr.push(item);
       return arr;
     },[]);
-    saveObjectives(newObjectiveItems);
+    setObjectiveItems(newObjectiveItems)
   }
 
   return (

@@ -11,6 +11,7 @@ body {
   height: 100vh;
   display:flex;
   flex-direction: column;
+  background-color: aliceblue;
 }
 
 #navbar {
@@ -27,7 +28,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: aliceblue;
+  background-color: inherit;
 }
 
 #filters {
@@ -83,7 +84,8 @@ button:hover {
 * SEARCH BAR
 */
 
-#search-bar-section {
+section#search-bar-section {
+  width: 500px;
   margin: 0 0 20px 0;
 }
 
@@ -95,8 +97,8 @@ button:hover {
   font-size: medium;
 }
 
-input#objective-search-bar {
-  width: 400px;
+#objective-search-bar {
+  width: 100%;
   padding: 0 5px;
   margin: 0;
   border-radius: 0;
@@ -108,11 +110,10 @@ input#objective-search-bar:focus {
 }
 
 #search-options {
-  /* visibility: hidden; */
-  background-color: aliceblue;
+  background-color: white;
   position: absolute;
   z-index: 10;
-  width: 400px;
+  width: inherit;
   padding: 0 5px;
   max-height: 250px;
   overflow-y: scroll;
@@ -137,6 +138,7 @@ input#objective-search-bar:focus {
   margin: 50px 0;
   height: 500px;
   overflow-y: scroll;
+  overflow-x: scroll;
 }
 
 #objectives-table {
@@ -181,4 +183,32 @@ input#objective-search-bar:focus {
 .trash-icon:hover {
   cursor: pointer;
   color: var(--warning-color);
+}
+
+@media screen and (max-width: 800px) {
+
+  button {
+    width: 4rem;
+    height: 2rem;
+    font-size: x-small;
+    font-weight: 600;
+    border-radius: 2px;
+    border: none;
+    box-shadow: var(--shadow);
+    padding: 5px;
+  }
+
+  #filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  section#search-bar-section {
+    width: 80%;
+  }
+
+  #table-container {
+    width: 90%;
+    height: 300px;
+  }
 }
