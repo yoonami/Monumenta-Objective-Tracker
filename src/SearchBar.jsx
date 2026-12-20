@@ -92,9 +92,9 @@ export default function SearchBar({storedFilters, updateFilters, clearObjectives
                 <button className="default-button" value={"type=1"} onClick={onShortcutButtonClick}>R2 Dungeons</button>
                 <button className="default-button" value={"type=0"} onClick={onShortcutButtonClick}>R1 Dungeons</button>
                 <button className="default-button" value={"type=3"} onClick={onShortcutButtonClick}>R3 PoIs</button>
-                <button className="default-button" value={"drop=Fenian Flower"} onClick={onShortcutButtonClick}>Wolfswood POIs</button>
-                <button className="default-button" value={"drop=Iridium Catalyst"} onClick={onShortcutButtonClick}>Pelias' Keep POIs</button>
-                <button className="default-button" value={"drop=Dust of the Herald"} onClick={onShortcutButtonClick}>Star Point POIs</button>
+                <button className="default-button" value={"drop=Fenian Flower"} onClick={onShortcutButtonClick}>Wolfswood PoIs</button>
+                <button className="default-button" value={"drop=Iridium Catalyst"} onClick={onShortcutButtonClick}>Pelias' Keep PoIs</button>
+                <button className="default-button" value={"drop=Dust of the Herald"} onClick={onShortcutButtonClick}>Star Point PoIs</button>
             </section>
         </>
     );

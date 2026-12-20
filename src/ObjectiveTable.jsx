@@ -41,6 +41,7 @@ export default function ObjectiveTable({nextReset, objectiveItems, updateObjecti
 						<th>Name</th>
 						<th>Delve Mats</th>
 						<th className="objectives-status-column">Status</th>
+						<th></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -64,6 +65,12 @@ export default function ObjectiveTable({nextReset, objectiveItems, updateObjecti
 
 function ObjectiveItem({index, item, objData, updateObjective, deleteObjective, nextReset}) {
 	const [status, setStatus] = useState(item.completion);
+	/** 
+	 * A date object that has been saved to localStorage becomes a string;
+	 * it is necessary to create a new Date object so that it can be compared
+	 * to other Date objects 
+	 */
+	const dateCreated = new Date(item.time);
 
 	const delveInfusion = data.delveInfusions[objData.drop];
 
@@ -89,7 +96,7 @@ function ObjectiveItem({index, item, objData, updateObjective, deleteObjective, 
 				{status ? "Complete" : "Incomplete"}
 			</td>
 			<td>
-				{newInstanceAvailable(item.time, nextReset) ? 
+				{newInstanceAvailable(dateCreated, nextReset) ? 
 				<FontAwesomeIcon style={{color: 'red'}} icon={faCompass}/>:
 				<FontAwesomeIcon style={{color: 'green'}} icon={faCompass}/>}
 				<FontAwesomeIcon className="trash-icon" onClick={onDeleteButtonClick} icon={faTrash}/>

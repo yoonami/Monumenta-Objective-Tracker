@@ -1,5 +1,10 @@
 import { useState, useEffect } from "react";
-import { differenceInDays, differenceInHours, differenceInMinutes, differenceInSeconds } from "date-fns";
+import { 
+    differenceInDays, 
+    differenceInHours, 
+    differenceInMinutes, 
+    differenceInSeconds 
+} from "date-fns";
 
 export default function Clock({propagateNextReset})
 {
