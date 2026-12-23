@@ -6,14 +6,15 @@ import { useState, useEffect } from "react";
 
 import "./App.css";
 
-const getItemsFromLocalStorage = () => {
-  const preExistingObjectives = localStorage.getItem("objectiveItems");
-  return preExistingObjectives ? JSON.parse(preExistingObjectives) : [];
+const retrieveFromLocalStorage = (key, defaultReturnValue) => {
+  const result = localStorage.getItem(key);
+  return result ? JSON.parse(result) : defaultReturnValue;
 }
 
 function App() {
-  const [objectiveItems, setObjectiveItems] = useState(getItemsFromLocalStorage());
+  const [objectiveItems, setObjectiveItems] = useState(retrieveFromLocalStorage("objectiveItems", []));
   const [nextReset, setNextReset] = useState(new Date(Date.UTC(0,0,0,0,0,0)));
+  const [theme, setTheme] = useState(retrieveFromLocalStorage("theme", "dark"));
 
   useEffect(() => {
     localStorage.setItem("objectiveItems", JSON.stringify(objectiveItems));
@@ -23,6 +24,12 @@ function App() {
 
   const setLocalStorage = (key, value) => {
     localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  const toggleTheme = () => {
+    const newTheme = theme === "light" ? "dark" : "light";
+    setLocalStorage("theme", newTheme);
+    setTheme(newTheme);
   }
 
   /**
@@ -76,8 +83,8 @@ function App() {
   }
 
   return (
-    <>
-      <Navbar/>
+    <div className="app" id={theme}>
+      <Navbar theme={theme} toggleTheme={toggleTheme}/>
       <section id="main-section">
         <Clock propagateNextReset={(t) => (setNextReset(t))}/>
         <SearchBar 
@@ -89,7 +96,7 @@ function App() {
         />
         <ObjectiveTable nextReset={nextReset} objectiveItems={objectiveItems} deleteObjective={deleteObjective} updateObjective={updateObjective}/>
       </section>
-    </>
+    </div>
   )
 }
 

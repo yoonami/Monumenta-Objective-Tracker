@@ -1,27 +1,40 @@
 :root {
   --warning-color: #bd3f12;
-  --shadow: 1px 1px #999999;
+  --shadow: 1px 1px 3px rgba(0,0,0);
+  --light-bg: #f2edf7;
+  --dark-bg: #331253;
+  --accent: #6232c9;
+  --accent-secondary: #080146;
+  --neutral: #aaaaaa;
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  height: 100vh;
-  display:flex;
-  flex-direction: column;
-  background-color: aliceblue;
+.app {
+  min-height: 100vh;
+  overflow: auto;
+}
+
+#light {
+  background-color: var(--light-bg);
+  color: var(--accent);
+}
+
+#dark {
+  background-color: var(--dark-bg);
+  color: var(--light-bg);
 }
 
 #navbar {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   width: 100%;
-  background-color: aliceblue;
-  color: royalblue;
-  border-bottom: 1px solid lightblue;
+  border-bottom: 1px solid var(--accent);
+  padding: 0 20px;
+  background-color: inherit;
 }
 
 #main-section {
@@ -29,7 +42,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: inherit;
+}
+
+#theme-icon:hover {
+  cursor: pointer;
 }
 
 #filters {
@@ -73,12 +89,12 @@ button:hover {
 
 .warning-button {
   background-color: var(--warning-color);
-  color: aliceblue;
+  color: var(--light-bg);
 }
 
 .default-button {
-  background-color: royalblue;
-  color: aliceblue;
+  background-color: var(--accent);
+  color: var(--light-bg);
 }
 
 /**
@@ -93,9 +109,23 @@ section#search-bar-section {
 #search-bar-section input {
   margin-top: 5px;
   height: 2em;
-  border: 2px solid lightblue;
+  border: 2px solid var(--accent);
   border-radius: 5px;
   font-size: medium;
+}
+
+#filters input {
+  accent-color: var(--accent);
+}
+
+#light input {
+  color: var(--dark-bg);
+  background-color: white;
+}
+
+#dark input {
+  background-color: #222222;
+  color: var(--neutral);
 }
 
 #objective-search-bar {
@@ -106,12 +136,11 @@ section#search-bar-section {
   border: 1px black solid;
 }
 
-input#objective-search-bar:focus {
+#objective-search-bar:focus {
   outline: none;
 }
 
 #search-options {
-  background-color: white;
   position: absolute;
   z-index: 10;
   width: inherit;
@@ -121,6 +150,14 @@ input#objective-search-bar:focus {
   border-top: none;
 }
 
+#light #search-options {
+  background-color: white;
+}
+
+#dark #search-options {
+  background-color: #222222;
+}
+
 #search-options p {
   margin: 0;
   padding: 0 5px;
@@ -128,7 +165,14 @@ input#objective-search-bar:focus {
 
 #search-options p:hover {
   cursor: pointer;
-  background-color: #ccc;
+}
+
+#light #search-options p:hover {
+  background-color: gold;
+}
+
+#dark #search-options p:hover {
+  background-color: goldenrod;
 }
 
 /**
@@ -143,17 +187,28 @@ input#objective-search-bar:focus {
 }
 
 #objectives-table {
-  background-color: royalblue;
-  color: dimgray;
-  width: 90vw;
+    width: 90vw;
+}
+
+#light #objectives-table {
+  background-color: var(--accent);
+  color: var(--dark-bg);
+}
+
+#dark #objectives-table {
+  background-color: var(--accent-secondary);
+  color: var(--light-bg);
 }
 
 #objectives-table thead {
-  background: royalblue;
   position: sticky;
   top: 0;
-  color: aliceblue;
   text-align: left;
+  background-color: inherit;
+}
+
+#light #objectives-table thead {
+  color: var(--light-bg);
 }
 
 .objectives-type-column {
@@ -168,12 +223,20 @@ input#objective-search-bar:focus {
   cursor: pointer;
 }
 
-.odd-row {
+#light .odd-row {
   background-color: white;
 }
 
-.even-row {
-  background-color: aliceblue;
+#light .even-row {
+  background-color: lavender;
+}
+
+#dark .odd-row {
+  background-color: #300b6f;
+}
+
+#dark .even-row {
+  background-color: #13094d;
 }
 
 .incomplete {
