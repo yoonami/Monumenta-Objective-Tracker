@@ -11,10 +11,33 @@ const retrieveFromLocalStorage = (key, defaultReturnValue) => {
   return result ? JSON.parse(result) : defaultReturnValue;
 }
 
+const getNextReset = () => {
+  let currentTime = new Date();
+  let daysUntilReset = currentTime.getDay() == 6 ? 6 : 5 - (currentTime.getDay() % 5);
+  let result = new Date(Date.UTC(
+      currentTime.getUTCFullYear(),
+      currentTime.getUTCMonth(),
+      currentTime.getDate() + daysUntilReset,
+      17, 0, 0, 0
+  ));
+  // if the date is currently friday and the week has reset, get next friday
+  if(currentTime.getDay() == 5 && result <= currentTime)
+  {
+      result.setDate(result.getDate() + 7);
+  }
+  return result;
+}
+
 function App() {
   const [objectiveItems, setObjectiveItems] = useState(retrieveFromLocalStorage("objectiveItems", []));
-  const [nextReset, setNextReset] = useState(new Date(Date.UTC(0,0,0,0,0,0)));
+  const [nextReset, setNextReset] = useState(getNextReset);
   const [theme, setTheme] = useState(retrieveFromLocalStorage("theme", "dark"));
+
+  // Auto-reset PoI to incomplete if a new week has started since last completion
+  // useEffect(() => {
+  //   let newItems = objectiveItems;
+  //   console.log(nextReset);
+  // },[nextReset]);
 
   useEffect(() => {
     localStorage.setItem("objectiveItems", JSON.stringify(objectiveItems));
@@ -86,7 +109,7 @@ function App() {
     <div className="app" id={theme}>
       <Navbar theme={theme} toggleTheme={toggleTheme}/>
       <section id="main-section">
-        <Clock propagateNextReset={(t) => (setNextReset(t))}/>
+        <Clock updateReset={() => (setNextReset(getNextReset()))} nextReset={nextReset}/>
         <SearchBar 
           storedFilters={getFromLocalStorage("filters")} 
           updateFilters={(value) => setLocalStorage("filters", value)} 

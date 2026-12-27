@@ -1,6 +1,6 @@
-import data from './data.json';
-import { useEffect, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import data from "./data.json";
+import { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash, faCompass } from "@fortawesome/free-solid-svg-icons";
 
 const typeDict = {
@@ -24,12 +24,6 @@ export default function ObjectiveTable({nextReset, objectiveItems, updateObjecti
 
 	    have some way to get assets for delve mats because pictures are nice
 
-	    color code rows:
-	    green - complete
-	    red - incomplete
-
-		icon:
-		compass red/green to indicate whether a new instance can be opened/weekly reward reset
 	--> */}
 
     return (
@@ -88,7 +82,13 @@ function ObjectiveItem({index, item, objData, updateObjective, deleteObjective, 
 		<tr className={index % 2 ? "even-row" : "odd-row"}>
 			<td>{typeDict[objData.type]}</td>
 			<td>{objData.name}</td>
-			<td>{objData.drop}<span className="subtext infusion-text" title={data.infusionDescription[delveInfusion]}>{delveInfusion}</span></td>
+			<td>{objData.drop}
+				<span className="subtext infusion-text" title={data.infusionDescription[delveInfusion]}>
+					<a href={`https://monumenta.wiki.gg/wiki/Delve_Infusions#${delveInfusion}`} target="_blank">
+						{delveInfusion}
+					</a>
+				</span>
+			</td>
 			<td 
 				onClick={toggleComplete}
 				className={`status-column ${status ? "complete" : "incomplete"}`}
@@ -96,9 +96,9 @@ function ObjectiveItem({index, item, objData, updateObjective, deleteObjective, 
 				{status ? "Complete" : "Incomplete"}
 			</td>
 			<td>
-				{newInstanceAvailable(dateCreated, nextReset) ? 
-				<FontAwesomeIcon style={{color: 'red'}} icon={faCompass}/>:
-				<FontAwesomeIcon style={{color: 'green'}} icon={faCompass}/>}
+				{objData.type !== 3 && (newInstanceAvailable(dateCreated, nextReset) ? 
+				<FontAwesomeIcon style={{color: "red"}} icon={faCompass}/>:
+				<FontAwesomeIcon style={{color: "green"}} icon={faCompass}/>)}
 				<FontAwesomeIcon className="trash-icon" onClick={onDeleteButtonClick} icon={faTrash}/>
 			</td>
 		</tr>
