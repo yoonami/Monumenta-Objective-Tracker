@@ -58,7 +58,6 @@ export default function ObjectiveTable({nextReset, objectiveItems, updateObjecti
 }
 
 function ObjectiveItem({index, item, objData, updateObjective, deleteObjective, nextReset}) {
-	const [status, setStatus] = useState(item.completion);
 	/** 
 	 * A date object that has been saved to localStorage becomes a string;
 	 * it is necessary to create a new Date object so that it can be compared
@@ -69,9 +68,7 @@ function ObjectiveItem({index, item, objData, updateObjective, deleteObjective, 
 	const delveInfusion = data.delveInfusions[objData.drop];
 
 	const toggleComplete = () => {
-		let newStatus = !status;
-		updateObjective({...item, completion: newStatus});
-		setStatus(newStatus);
+		updateObjective({...item, completion: !item.completion});
 	}
 
 	const onDeleteButtonClick = () => {
@@ -91,9 +88,9 @@ function ObjectiveItem({index, item, objData, updateObjective, deleteObjective, 
 			</td>
 			<td 
 				onClick={toggleComplete}
-				className={`status-column ${status ? "complete" : "incomplete"}`}
+				className={`status-column ${item.completion ? "complete" : "incomplete"}`}
 			>
-				{status ? "Complete" : "Incomplete"}
+				{item.completion ? "Complete" : "Incomplete"}
 			</td>
 			<td>
 				{objData.type !== 3 && (newInstanceAvailable(dateCreated, nextReset) ? 

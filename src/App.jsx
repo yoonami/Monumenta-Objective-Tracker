@@ -1,3 +1,4 @@
+import data from "./data.json";
 import Navbar from "./Navbar";
 import Clock from "./Clock";
 import SearchBar from "./SearchBar";
@@ -32,12 +33,35 @@ function App() {
   const [objectiveItems, setObjectiveItems] = useState(retrieveFromLocalStorage("objectiveItems", []));
   const [nextReset, setNextReset] = useState(getNextReset);
   const [theme, setTheme] = useState(retrieveFromLocalStorage("theme", "dark"));
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+        setTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, []);
+
+  useEffect(() => {
+    if(time >= nextReset) setNextReset(getNextReset());
+  },[time]);
 
   // Auto-reset PoI to incomplete if a new week has started since last completion
-  // useEffect(() => {
-  //   let newItems = objectiveItems;
-  //   console.log(nextReset);
-  // },[nextReset]);
+  useEffect(() => {
+    const lastReset = new Date(nextReset);
+    lastReset.setDate(lastReset.getDate() - 7);
+
+    const newObjectiveItems = objectiveItems.map((item) => {
+      const objType = (data.objectives.find((obj) => (obj.name === item.name))).type;
+      const itemTime = new Date(item.time);
+      if(objType === 3 && itemTime < lastReset) {
+        return {...item, time: new Date(), completion: false};
+      }
+      return item;
+    });
+    setObjectiveItems(newObjectiveItems);
+  },[nextReset]);
 
   useEffect(() => {
     localStorage.setItem("objectiveItems", JSON.stringify(objectiveItems));
@@ -109,7 +133,7 @@ function App() {
     <div className="app" id={theme}>
       <Navbar theme={theme} toggleTheme={toggleTheme}/>
       <section id="main-section">
-        <Clock updateReset={() => (setNextReset(getNextReset()))} nextReset={nextReset}/>
+        <Clock time={time} nextReset={nextReset}/>
         <SearchBar 
           storedFilters={getFromLocalStorage("filters")} 
           updateFilters={(value) => setLocalStorage("filters", value)} 
